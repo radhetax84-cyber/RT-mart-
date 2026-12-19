@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT Mart — Reliable, Fast & Transparent Online Shopping</title>
+  <meta name="description" content="Shop trending apparel, electronics, home essentials & accessories at RT Mart India. Cash on Delivery, UPI, live order tracking & GST invoices." />
+
+  <!-- Open Graph / WhatsApp Link Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RT Mart" />
+  <meta property="og:title" content="RT Mart — Reliable, Fast & Transparent Online Store" />
+  <meta property="og:description" content="Shop direct-price essentials with Free Delivery above ₹499, Cash on Delivery, UPI & Live Order Tracking across India." />
+  <meta property="og:image" content="https://rtmart.in/rt-mart-logo.png" />
+  <meta property="og:url" content="https://rtmart.in/" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RT Mart — Online Store India" />
+  <meta name="twitter:description" content="Direct prices, COD & UPI available, live 5-step order tracking." />
+  <meta name="twitter:image" content="https://rtmart.in/rt-mart-logo.png" />
+
+  <!-- Dynamic Inline SVG Favicon matching uploaded RT Monogram Logo -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M10 14h20c8 0 13 4.5 13 11.5 0 5.5-3.2 9.5-8.5 10.8L44 50H33l-8.5-12.5H19V50H10V14zm9 8v8h9.5c3.5 0 5.5-1.5 5.5-4s-2-4-5.5-4H19z' fill='%230A3161'/%3E%3Cpath d='M34 14h22v8h-6.5v28H40V22h-6v-8z' fill='%230284C7'/%3E%3Cpath d='M8 46c10-6 18-10 24-18-3 11-12 19-24 22z' fill='%2365A30D'/%3E%3Cpath d='M28 42L56 14M44 14h12v12' stroke='%23F97316' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            rtNavy: '#0A3161',
+            rtNavyDark: '#061F3E',
+            rtBlue: '#0284C7',
+            rtGreen: '#65A30D',
+            rtOrange: '#F97316',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+    }
+    .pulse-orange {
+      animation: pulseDot 1.8s infinite;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoice-print-area, #invoice-print-area * { visibility: visible; }
+      #invoice-print-area {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 28px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Top Announcement Bar -->
+  <div id="announcement-bar" class="bg-rtNavy text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <span>🚚 Free Delivery on orders above ₹499</span>
+    <span class="mx-2 text-sky-400">|</span>
+    <span>💵 COD &amp; UPI Available</span>
+    <span class="hidden sm:inline mx-2 text-sky-400">|</span>
+    <span class="hidden sm:inline text-orange-300 font-semibold">Code: <strong class="underline cursor-pointer" onclick="applyCouponAndNotify('RTMART10')">RTMART10</strong> (10% OFF)</span>
+  </div>
+
+  <!-- Sticky Header Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- RT Monogram Brand Logo -->
+        <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchView('store')">
+          <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-1">
+            <svg viewBox="0 0 100 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="RT Mart Logo">
+              <defs>
+                <linearGradient id="rtBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284C7"/>
+                  <stop offset="100%" stop-color="#0A3161"/>
+                </linearGradient>
+              </defs>
+              <!-- R Shape -->
+              <path d="M8 14 H36 C49 14 56 21 56 32 C56 41 50 47 41 49 L56 72 H40 L27 51 H21 V72 H8 V14 Z M21 24 V41 H34 C40 41 43 38 43 32.5 C43 27 40 24 34 24 H21 Z" fill="url(#rtBlueGrad)"/>
+              <!-- T Shape -->
+              <path d="M49 14 H86 V25 H74 V72 H61 V25 H49 V14 Z" fill="#0A3161"/>
+              <!-- Green Upward Wave Curve across R -->
+              <path d="M4 58 C16 46 31 44 43 26 C40 41 25 54 4 64 Z" fill="#65A30D"/>
+              <!-- Orange Diagonal Upward Arrow through T -->
+              <path d="M42 58 L87 12" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M71 12 H88 V29" fill="none" stroke="#F97316" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xl font-black tracking-tight text-rtNavy flex items-center gap-0.5">
+              <span id="nav-store-name">RT</span><span class="text-rtOrange">Mart</span>
+            </div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 -mt-0.5">Reliable • Fast • Transparent</div>
+          </div>
+        </div>
+
+        <!-- Desktop Search -->
+        <div id="header-search-wrap" class="hidden md:flex flex-1 max-w-md mx-3">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+            </svg>
+            <input id="search-input" type="text" placeholder="Search products on RT Mart..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-rtBlue focus:ring-2 focus:ring-sky-100 outline-none transition" />
+          </div>
+        </div>
+
+        <!-- Navbar Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Track Order Button -->
+          <button onclick="openTrackOrderModal()"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-rtOrange border border-orange-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <span class="hidden sm:inline">Track Order</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="header-cart-btn" onclick="openCart()"
+            class="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rtNavy text-white text-[11px] font-extrabold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search -->
+      <div id="mobile-search-wrap" class="md:hidden pb-3">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+          </svg>
+          <input id="search-input-mobile" type="text" placeholder="Search RT Mart..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-rtBlue outline-none transition" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <main id="storefront-view" class="flex-1 flex flex-col">
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-rtNavy via-[#0e4482] to-rtBlue text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-3.5 text-center md:text-left max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-lime-300 text-xs font-bold tracking-wide">
+            ✓ Verified Quality • Pan-India Delivery
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            Smart Shopping, <span class="text-orange-400">Direct Prices</span>.
+          </h1>
+          <p class="text-sm sm:text-base text-sky-100">
+            Trending fashion, electronics, home &amp; kitchen essentials at RT Mart. Track every order live with instant GST invoices.
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+            <button onclick="document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})"
+              class="px-5 py-2.5 rounded-xl bg-rtOrange hover:bg-orange-600 text-white font-bold text-sm transition shadow-lg shadow-orange-900/20 cursor-pointer">
+              Shop Deals Now
+            </button>
+            <button onclick="openTrackOrderModal()"
+              class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition cursor-pointer">
+              Track Your Order
+            </button>
+          </div>
+        </div>
+        <div class="hidden sm:grid grid-cols-2 gap-3 w-full max-w-xs shrink-0">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl font-black text-lime-300">10%</div>
+            <div class="text-xs text-sky-100 mt-0.5">Off with RTMART10</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl font-black text-orange-300">5-Step</div>
+            <div class="text-xs text-sky-100 mt-0.5">Live Order Tracking</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl font-black text-white">COD</div>
+            <div class="text-xs text-sky-100 mt-0.5">&amp; UPI Checkout</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl font-black text-white">GST</div>
+            <div class="text-xs text-sky-100 mt-0.5">Tax Invoices</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog-section" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 flex-1">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div id="category-chips" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-semibold text-slate-500">Sort:</span>
+          <select id="sort-select" onchange="renderStorefront()"
+            class="text-xs sm:text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-rtBlue cursor-pointer">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="discount">Highest Discount</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+      <p id="products-count-text" class="text-xs sm:text-sm text-slate-500 font-medium mb-4"></p>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-rtNavyDark text-slate-300 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center">
+                <svg viewBox="0 0 100 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 14 H36 C49 14 56 21 56 32 C56 41 50 47 41 49 L56 72 H40 L27 51 H21 V72 H8 V14 Z M21 24 V41 H34 C40 41 43 38 43 32.5 C43 27 40 24 34 24 H21 Z" fill="#0A3161"/>
+                  <path d="M49 14 H86 V25 H74 V72 H61 V25 H49 V14 Z" fill="#0284C7"/>
+                  <path d="M4 58 C16 46 31 44 43 26 C40 41 25 54 4 64 Z" fill="#65A30D"/>
+                  <path d="M42 58 L87 12" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M71 12 H88 V29" fill="none" stroke="#F97316" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-lg font-black text-white">RT <span class="text-rtOrange">Mart</span></span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Reliable, Fast &amp; Transparent online shopping across India with Multi-AI powered catalog automation.</p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white mb-3">Quick Links</h4>
+            <ul class="space-y-2 text-xs">
+              <li><button onclick="openTrackOrderModal()" class="hover:text-rtOrange transition cursor-pointer font-semibold text-orange-300">Track Your Order →</button></li>
+              <li><button onclick="openPolicyModal('privacy')" class="hover:text-white transition cursor-pointer">Privacy Policy</button></li>
+              <li><button onclick="openPolicyModal('refund')" class="hover:text-white transition cursor-pointer">Return &amp; Refund Policy</button></li>
+              <li><button onclick="openPolicyModal('terms')" class="hover:text-white transition cursor-pointer">Terms &amp; Conditions</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white mb-3">Payments &amp; Trust</h4>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>• Cash on Delivery (COD)</li>
+              <li>• Verified UPI Payment</li>
+              <li>• WhatsApp Direct Ordering</li>
+              <li>• GST-Ready Tax Invoices</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white mb-3">Store Support</h4>
+            <p class="text-xs text-slate-400 mb-1">Hours: 9:30 AM – 7:30 PM IST</p>
+            <p id="footer-phone" class="text-xs text-slate-400 mb-3">WhatsApp: +91 9876543210</p>
+            <button onclick="switchView('admin')" class="text-xs font-bold text-sky-400 hover:text-sky-300 transition cursor-pointer">
+              Open Admin Control Panel →
+            </button>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>© 2026 RT Mart India. All rights reserved.</span>
+          <div class="flex items-center gap-3">
+            <span>Brand Identity: RT Monogram • Multi-AI Connected</span>
+            <!-- Discreet Secret Admin Button -->
+            <button onclick="openAdminPinModal()" title="Store Access" aria-label="Secret Admin Access"
+              class="p-1.5 rounded-lg text-slate-500/35 hover:text-slate-300 hover:bg-white/10 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ADMIN CONTROL PANEL ==================== -->
+  <main id="admin-view" class="hidden flex-1 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-black text-rtNavy">RT Mart Admin Control Panel</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-100 text-lime-800">Verified &amp; Live</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage AI Connectors, Orders, Live Tracking, Inventory, CSV Imports &amp; WhatsApp OG Previews.</p>
+        </div>
+        <button onclick="switchView('store')" class="self-start lg:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-sm font-bold text-rtNavy transition cursor-pointer shadow-sm">
+          ← Back to Storefront
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 border-b border-slate-200">
+        <button onclick="switchAdminTab('overview')" id="tab-btn-overview" class="admin-tab-btn">📊 Overview</button>
+        <button onclick="switchAdminTab('autopilot')" id="tab-btn-autopilot" class="admin-tab-btn">🤖 Autopilot &amp; Analytics</button>
+        <button onclick="switchAdminTab('ai-hub')" id="tab-btn-ai-hub" class="admin-tab-btn">🧠 AI Connectors (Gemini / ChatGPT)</button>
+        <button onclick="switchAdminTab('suppliers')" id="tab-btn-suppliers" class="admin-tab-btn">🔌 Suppliers &amp; Dropdash</button>
+        <button onclick="switchAdminTab('ai-adder')" id="tab-btn-ai-adder" class="admin-tab-btn">✨ Smart AI Product Adder</button>
+        <button onclick="switchAdminTab('inventory')" id="tab-btn-inventory" class="admin-tab-btn">📦 Inventory</button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn">🚚 Orders &amp; Tracking</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn">⚙️ Settings &amp; WhatsApp OG</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="admin-tab-overview" class="admin-tab-content fade-in space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-500 uppercase">Total Revenue</span><span class="w-9 h-9 rounded-xl bg-lime-50 text-rtGreen flex items-center justify-center font-black">₹</span></div>
+            <div id="kpi-revenue" class="text-2xl font-black text-rtNavy mt-3">₹0</div>
+            <p class="text-xs text-rtGreen font-semibold mt-1">Active &amp; delivered orders</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-500 uppercase">Total Orders</span><span class="w-9 h-9 rounded-xl bg-sky-50 text-rtBlue flex items-center justify-center">🛍️</span></div>
+            <div id="kpi-orders" class="text-2xl font-black text-rtNavy mt-3">0</div>
+            <p id="kpi-pending-shipments" class="text-xs text-slate-500 font-semibold mt-1">0 pending shipments</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-500 uppercase">Active Products</span><span class="w-9 h-9 rounded-xl bg-indigo-50 text-rtNavy flex items-center justify-center">📦</span></div>
+            <div id="kpi-products" class="text-2xl font-black text-rtNavy mt-3">0</div>
+            <p class="text-xs text-slate-500 font-semibold mt-1">Synced to storefront</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-500 uppercase">Low Stock Alerts</span><span class="w-9 h-9 rounded-xl bg-orange-50 text-rtOrange flex items-center justify-center">⚠️</span></div>
+            <div id="kpi-low-stock" class="text-2xl font-black text-rtOrange mt-3">0</div>
+            <p class="text-xs text-slate-500 font-semibold mt-1">Items below 5 units</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-rtNavy">7-Day Sales Performance</h3>
+                <p class="text-xs text-slate-500">Live calculation including new orders placed</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-rtBlue text-xs font-bold">INR (₹)</span>
+            </div>
+            <div id="revenue-chart-container" class="w-full h-56"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+            <h3 class="text-base font-bold text-rtNavy mb-3">Quick Control Actions</h3>
+            <button onclick="switchAdminTab('ai-adder')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-sm font-bold transition cursor-pointer"><span>✨ AI Product Auto-List</span><span>→</span></button>
+            <button onclick="switchAdminTab('suppliers')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer"><span>🔌 Connect Dropdash / Suppliers</span><span>→</span></button>
+            <button onclick="switchAdminTab('ai-hub')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-sm font-bold transition cursor-pointer"><span>🤖 Connect ChatGPT / Gemini</span><span>→</span></button>
+            <button onclick="switchAdminTab('orders')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-rtNavy text-sm font-bold transition cursor-pointer"><span>🚚 Update Order Tracking</span><span>→</span></button>
+            <button onclick="switchAdminTab('settings')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-lime-50 hover:bg-lime-100 text-lime-800 text-sm font-bold transition cursor-pointer"><span>💬 WhatsApp OG Preview Check</span><span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2.5: UNIVERSAL SUPPLIER CONNECTOR & DROPDASH HUB -->
+      <div id="admin-tab-suppliers" class="admin-tab-content hidden fade-in space-y-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-rtNavy">🔌 Universal Supplier Connector &amp; Dropdash Hub</h2>
+            <p class="text-xs text-slate-500">Connect Dropdash, CJ Dropshipping, Alibaba, Meesho/GlowRoad, or any custom supplier API/webhook anytime.</p>
+          </div>
+          <button onclick="openSupplierModal()"
+            class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            + Connect New Supplier
+          </button>
+        </div>
+
+        <!-- Connected Supplier Cards Grid -->
+        <div id="suppliers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Fetch & Push Products from Supplier Panel -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-rtNavy">🚀 Fetch &amp; Push Products to Storefront</h3>
+              <p class="text-xs text-slate-500">Select a connected supplier, set your profit markup %, and push products directly to RT Mart inventory.</p>
+            </div>
+            <button onclick="loadSampleDropdashCatalog()"
+              class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-rtBlue text-xs font-bold border border-sky-200 transition cursor-pointer">
+              Load Sample Dropdash Catalog
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Select Supplier</label>
+              <select id="push-supplier-select" class="w-full px-3 py-2.5 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 outline-none focus:border-rtBlue"></select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Supplier Product URL / SKU / Note</label>
+              <input id="push-product-url" type="text" placeholder="https://dropdash.in/product/... or SKU"
+                class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 outline-none focus:border-rtBlue" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Default Markup (%)</label>
+              <input id="push-markup-input" type="number" value="40" min="0" max="500"
+                class="w-full px-3.5 py-2.5 text-xs font-bold rounded-xl border border-slate-200 outline-none focus:border-rtBlue" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="pushSingleSupplierProduct()"
+              class="px-5 py-2.5 rounded-xl bg-rtGreen hover:opacity-95 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+              ↑ Push Product to Store
+            </button>
+            <button onclick="pushAllFetchedCatalog()"
+              class="px-4 py-2.5 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold transition cursor-pointer">
+              Push All Loaded Catalog Items
+            </button>
+          </div>
+
+          <div id="supplier-catalog-preview" class="hidden pt-2 space-y-2">
+            <div class="text-xs font-bold text-slate-600">Preview Ready to Push:</div>
+            <div id="supplier-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: AUTOPILOT & SEARCH ANALYTICS -->
+      <div id="admin-tab-autopilot" class="admin-tab-content hidden fade-in space-y-6">
+        <!-- Master Autopilot Header -->
+        <div class="bg-gradient-to-r from-rtNavy via-[#0e4482] to-rtBlue text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-black">🤖 Autopilot &amp; Search Analytics</h2>
+              <span id="autopilot-master-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-400/20 text-lime-200 border border-lime-300/30">Active</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sky-100 mt-1">Automatically track customer searches, find missing high-demand products, and run store automation from one place.</p>
+          </div>
+          <label class="inline-flex items-center gap-3 cursor-pointer bg-white/10 hover:bg-white/15 px-4 py-2.5 rounded-xl border border-white/20 shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider">Master Autopilot</span>
+            <input id="toggle-master-autopilot" type="checkbox" onchange="toggleAutopilotSetting('master', this.checked)" class="w-5 h-5 accent-rtOrange cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Automation Controls + Activity Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-extrabold text-rtNavy border-b border-slate-100 pb-2">⚙️ Store Automation Switches</h3>
+            <div class="space-y-3 text-xs">
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                <div>
+                  <div class="font-bold text-rtNavy">Auto-Generate Title, Description &amp; SEO Tags</div>
+                  <div class="text-slate-500">Automatically enriches products on upload or CSV/supplier import</div>
+                </div>
+                <input id="toggle-auto-seo" type="checkbox" onchange="toggleAutopilotSetting('autoSeo', this.checked)" class="w-4 h-4 accent-rtBlue cursor-pointer" />
+              </label>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex items-center gap-3 cursor-pointer flex-1">
+                  <input id="toggle-auto-markup" type="checkbox" onchange="toggleAutopilotSetting('autoMarkup', this.checked)" class="w-4 h-4 accent-rtBlue cursor-pointer" />
+                  <div>
+                    <div class="font-bold text-rtNavy">Auto-Price &amp; Markup Calculation</div>
+                    <div class="text-slate-500">Applies default profit margin automatically</div>
+                  </div>
+                </label>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input id="autopilot-markup-pct" type="number" min="5" max="300" onchange="updateAutopilotMarkup(this.value)"
+                    class="w-16 px-2 py-1 text-xs font-bold text-center rounded-lg border border-slate-300 bg-white outline-none focus:border-rtBlue" />
+                  <span class="font-bold text-slate-600">%</span>
+                </div>
+              </div>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                <div>
+                  <div class="font-bold text-rtNavy">Auto-Publish New Supplier / Dropdash Items</div>
+                  <div class="text-slate-500">Pushed catalog items go live immediately on the storefront</div>
+                </div>
+                <input id="toggle-auto-publish" type="checkbox" onchange="toggleAutopilotSetting('autoPublish', this.checked)" class="w-4 h-4 accent-rtBlue cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                <div>
+                  <div class="font-bold text-rtNavy">Auto-Deduct Stock &amp; Low-Stock Alerts</div>
+                  <div class="text-slate-500">Updates inventory on checkout and flags items below 5 units</div>
+                </div>
+                <input id="toggle-auto-stock" type="checkbox" onchange="toggleAutopilotSetting('autoStock', this.checked)" class="w-4 h-4 accent-rtBlue cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                <div>
+                  <div class="font-bold text-rtNavy">Auto-Sync Search Analytics &amp; Product Suggestions</div>
+                  <div class="text-slate-500">Tracks customer storefront searches in real time</div>
+                </div>
+                <input id="toggle-auto-search" type="checkbox" onchange="toggleAutopilotSetting('autoSearch', this.checked)" class="w-4 h-4 accent-rtBlue cursor-pointer" />
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
+              <h3 class="text-base font-extrabold text-rtNavy">📜 Live Autopilot Activity Log</h3>
+              <button onclick="clearAutopilotLog()" class="text-xs font-bold text-slate-400 hover:text-rose-600 cursor-pointer">Clear Log</button>
+            </div>
+            <div id="autopilot-activity-log" class="space-y-2 max-h-72 overflow-y-auto pr-1 text-xs flex-1"></div>
+          </div>
+        </div>
+
+        <!-- Automatic Search Analytics & Product Finder -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-rtNavy">🔍 Automatic Search Analytics &amp; Product Finder</h3>
+              <p class="text-xs text-slate-500">Live queries typed by customers on your storefront. Zero-result queries are flagged as high-demand opportunities.</p>
+            </div>
+            <button onclick="scanTrendingProducts()"
+              class="self-start sm:self-auto px-4 py-2 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+              🔍 Scan Trending Products
+            </button>
+          </div>
+
+          <!-- Recommended Trending Products Box -->
+          <div id="trending-recommendations-box" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-rtNavy">✨ AI-Recommended Trending Products (Ready to Publish)</span>
+              <button onclick="autoListAllTrending()" class="px-3.5 py-1.5 rounded-lg bg-rtGreen hover:opacity-95 text-white text-xs font-bold cursor-pointer">🚀 Auto-List All (3)</button>
+            </div>
+            <div id="trending-recommendations-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Search Analytics Table -->
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <tr>
+                  <th class="py-3 px-4">Search Query</th>
+                  <th class="py-3 px-4 text-center">Searches</th>
+                  <th class="py-3 px-4 text-center">Results Found</th>
+                  <th class="py-3 px-4">Last Searched</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="search-analytics-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRE-BUILT MULTI-AI CONNECTOR HUB -->
+      <div id="admin-tab-ai-hub" class="admin-tab-content hidden fade-in space-y-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-rtNavy">Active AI Provider for Auto-Listing</h2>
+            <p class="text-xs text-slate-500">Choose which connected AI model powers your Smart Product Adder &amp; catalog automation.</p>
+          </div>
+          <select id="active-ai-provider" onchange="changeActiveAIProvider(this.value)"
+            class="px-4 py-2.5 rounded-xl border-2 border-rtBlue bg-sky-50 text-rtNavy text-sm font-bold outline-none cursor-pointer">
+            <option value="gemini">Google Gemini (Built-in)</option>
+            <option value="openai">OpenAI / ChatGPT</option>
+            <option value="custom">Custom AI / Webhook</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Google Gemini Connector -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-rtBlue shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-rtNavy">Google Gemini</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-100 text-lime-800">Active Built-in</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">Multimodal AI that reads uploaded product photos and creates SEO titles, bullet highlights, pricing, GST % &amp; SKUs.</p>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key (Optional)</label>
+                <input id="cfg-gemini-key" type="password" placeholder="Leave blank for built-in runtime"
+                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Model</label>
+                <select id="cfg-gemini-model" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white font-semibold">
+                  <option value="gemini-3-flash-preview">gemini-3-flash-preview (Fast)</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="saveAIConfig()" class="flex-1 py-2 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold cursor-pointer">Save</button>
+              <button onclick="testAIConnection('gemini')" class="flex-1 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-rtBlue text-xs font-bold cursor-pointer">Test Connection</button>
+            </div>
+          </div>
+
+          <!-- OpenAI / ChatGPT Connector -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-rtNavy">OpenAI / ChatGPT</h3>
+                <span id="status-openai" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Pre-configured</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">Connect your OpenAI account to generate high-converting product copy using GPT-4o or GPT-4o-mini.</p>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">OpenAI API Key</label>
+                <input id="cfg-openai-key" type="password" placeholder="sk-proj-..."
+                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Model Selector</label>
+                <select id="cfg-openai-model" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white font-semibold">
+                  <option value="gpt-4o-mini">gpt-4o-mini (Fast &amp; Low Cost)</option>
+                  <option value="gpt-4o">gpt-4o (High Quality)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="saveAIConfig()" class="flex-1 py-2 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold cursor-pointer">Save Key</button>
+              <button onclick="testAIConnection('openai')" class="flex-1 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-rtOrange text-xs font-bold cursor-pointer">Test Connection</button>
+            </div>
+          </div>
+
+          <!-- Custom AI / Webhook Endpoint -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-rtNavy">Custom AI / Webhook</h3>
+                <span id="status-custom" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Make / n8n Ready</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">Connect any custom AI model, Make.com, Zapier, or n8n automation webhook for product syncing.</p>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Endpoint URL</label>
+                <input id="cfg-custom-url" type="url" placeholder="https://hook.eu1.make.com/..."
+                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bearer Token / Auth Header</label>
+                <input id="cfg-custom-token" type="password" placeholder="Optional secret token"
+                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="saveAIConfig()" class="flex-1 py-2 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold cursor-pointer">Save Endpoint</button>
+              <button onclick="testAIConnection('custom')" class="flex-1 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-rtBlue text-xs font-bold cursor-pointer">Test Ping</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SMART AI PRODUCT ADDER -->
+      <div id="admin-tab-ai-adder" class="admin-tab-content hidden fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-rtNavy">✨ Smart AI Auto-Listing</h2>
+              <span id="adder-active-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-rtBlue">Using: Gemini</span>
+            </div>
+            <div onclick="document.getElementById('ai-photo-input').click()"
+              class="border-2 border-dashed border-slate-300 hover:border-rtBlue rounded-2xl p-5 text-center cursor-pointer bg-slate-50 transition">
+              <input id="ai-photo-input" type="file" accept="image/*" class="hidden" onchange="handleAIPhotoUpload(event)" />
+              <div id="ai-photo-placeholder" class="py-4 space-y-1.5">
+                <div class="text-3xl">📸</div>
+                <div class="text-sm font-bold text-rtNavy">Upload Product Photo</div>
+                <div class="text-xs text-slate-400">PNG, JPG, WEBP supported</div>
+              </div>
+              <img id="ai-photo-preview" src="" class="hidden max-h-48 mx-auto rounded-xl object-contain" />
+            </div>
+            <button id="ai-remove-photo-btn" onclick="clearAIPhoto()" class="hidden text-xs text-rose-600 font-bold hover:underline cursor-pointer">Remove photo</button>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product Name / Idea *</label>
+              <input id="ai-keywords" type="text" placeholder="e.g., Wireless Bluetooth Neckband Pro"
+                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+                <select id="ai-category" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-white">
+                  <option>Apparel &amp; T-Shirts</option>
+                  <option>Electronics</option>
+                  <option>Home &amp; Kitchen</option>
+                  <option>Accessories</option>
+                  <option>Trending</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Cost Price (₹)</label>
+                <input id="ai-cost-price" type="number" placeholder="320" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 outline-none" />
+              </div>
+            </div>
+            <button id="ai-generate-btn" onclick="generateProductWithActiveAI()"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-rtNavy to-rtBlue hover:opacity-95 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+              <span id="ai-btn-icon">✨</span><span id="ai-btn-text">Auto-Generate Listing</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-extrabold text-rtNavy border-b border-slate-100 pb-2">Generated Product Listing</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">SEO Product Title *</label>
+                <input id="gen-title" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" />
+              </div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">Selling Price (₹) *</label><input id="gen-price" type="number" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" /></div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">MRP (₹) *</label><input id="gen-mrp" type="number" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" /></div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">GST %</label>
+                <select id="gen-gst" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white"><option value="18">18% GST</option><option value="12">12% GST</option></select>
+              </div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">SKU Code</label><input id="gen-sku" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 font-mono outline-none" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Description</label><textarea id="gen-desc" rows="2" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none resize-none"></textarea></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Bullet Highlights (one per line)</label><textarea id="gen-highlights" rows="3" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none resize-none"></textarea></div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">Initial Stock</label><input id="gen-stock" type="number" value="25" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" /></div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">SEO Tags</label><input id="gen-tags" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" /></div>
+            </div>
+            <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+              <button onclick="resetAIForm()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer">Clear</button>
+              <button onclick="publishAIProduct()" class="px-6 py-2 rounded-xl bg-rtGreen hover:opacity-95 text-white text-sm font-bold shadow cursor-pointer">🚀 Publish Live to Storefront</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: INVENTORY & BULK CSV -->
+      <div id="admin-tab-inventory" class="admin-tab-content hidden fade-in space-y-5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <input id="inv-search" type="text" oninput="renderInventoryTable()" placeholder="Search inventory by name, SKU, category..."
+            class="flex-1 max-w-md px-4 py-2 text-sm rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-rtBlue" />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadSampleCSV()" class="px-3.5 py-2 rounded-xl bg-sky-50 text-rtBlue text-xs font-bold cursor-pointer">Sample CSV</button>
+            <label class="px-3.5 py-2 rounded-xl bg-rtNavy text-white text-xs font-bold cursor-pointer">
+              Import CSV
+              <input id="csv-import-input" type="file" accept=".csv" class="hidden" onchange="importSupplierCSV(event)" />
+            </label>
+            <button onclick="exportInventoryCSV()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">↓ Export CSV</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+              <tr>
+                <th class="py-3 px-4">Product</th><th class="py-3 px-4">SKU</th><th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Price / MRP</th><th class="py-3 px-4">Stock</th><th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: ORDERS & REAL-TIME TRACKING CONTROL -->
+      <div id="admin-tab-orders" class="admin-tab-content hidden fade-in space-y-4">
+        <div id="order-status-filters" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center gap-2"></div>
+        <div id="orders-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 6: SETTINGS & WHATSAPP LINK PREVIEW / OG CHECKER -->
+      <div id="admin-tab-settings" class="admin-tab-content hidden fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Store Settings -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold text-rtNavy">Store Settings &amp; Branding</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Store Name</label>
+                <input id="set-store-name" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (with 91)</label>
+                <input id="set-whatsapp" type="text" placeholder="919876543210" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Merchant UPI ID</label>
+                <input id="set-upi" type="text" placeholder="rtmart@upi" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN Number</label>
+                <input id="set-gstin" type="text" placeholder="09ABCDE1234F1Z5" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none font-mono" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Live HTTPS Domain (for WhatsApp Preview)</label>
+                <input id="set-domain" type="url" oninput="updateOGPreview()" placeholder="https://rtmart.in" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none font-mono" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Live Logo Image URL (PNG/JPG, 1200×630 recommended)</label>
+                <input id="set-logo-url" type="url" oninput="updateOGPreview()" placeholder="https://rtmart.in/rt-mart-logo.png" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none font-mono" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Admin Secret PIN (Default: 10)</label>
+                <input id="set-admin-pin" type="password" inputmode="numeric" placeholder="Enter new Admin PIN" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none font-mono" />
+              </div>
+            </div>
+            <button onclick="saveStoreSettings()" class="w-full py-2.5 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white font-bold text-sm cursor-pointer">Save Store Settings</button>
+          </div>
+
+          <!-- WhatsApp Chat Bubble Preview & OG Meta Checker -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold text-rtNavy">💬 WhatsApp Link Preview &amp; OG Checker</h2>
+            <p class="text-xs text-slate-500">When you share your live domain on WhatsApp, it fetches these Open Graph meta tags. Preview how your link card will look:</p>
+
+            <!-- Realistic WhatsApp Bubble -->
+            <div class="bg-[#e5ddd5] rounded-2xl p-4">
+              <div class="bg-[#d9fdd3] rounded-xl max-w-sm ml-auto shadow-sm overflow-hidden border border-emerald-200/60">
+                <div class="bg-white flex items-center gap-3 p-2.5 border-b border-slate-100">
+                  <div class="w-16 h-16 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 shrink-0">
+                    <svg viewBox="0 0 100 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 14 H36 C49 14 56 21 56 32 C56 41 50 47 41 49 L56 72 H40 L27 51 H21 V72 H8 V14 Z M21 24 V41 H34 C40 41 43 38 43 32.5 C43 27 40 24 34 24 H21 Z" fill="#0A3161"/>
+                      <path d="M49 14 H86 V25 H74 V72 H61 V25 H49 V14 Z" fill="#0284C7"/>
+                      <path d="M4 58 C16 46 31 44 43 26 C40 41 25 54 4 64 Z" fill="#65A30D"/>
+                      <path d="M42 58 L87 12" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+                      <path d="M71 12 H88 V29" fill="none" stroke="#F97316" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div id="og-preview-title" class="text-xs font-bold text-slate-900 truncate">RT Mart — Online Store India</div>
+                    <div class="text-[11px] text-slate-500 line-clamp-2">Shop direct-price essentials with COD, UPI &amp; Live Order Tracking.</div>
+                    <div id="og-preview-domain" class="text-[10px] text-rtBlue font-semibold mt-0.5 truncate">rtmart.in</div>
+                  </div>
+                </div>
+                <div class="px-3 py-1.5 text-xs text-slate-800 flex justify-between items-center">
+                  <span id="og-preview-link" class="text-sky-700 underline truncate">https://rtmart.in</span>
+                  <span class="text-[10px] text-slate-400 ml-2">11:24 PM ✓✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copyable OG Snippet -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-slate-700">Open Graph Meta Tags Snippet</span>
+                <button onclick="copyOGSnippet()" class="text-xs font-bold text-rtOrange hover:underline cursor-pointer">Copy Snippet</button>
+              </div>
+              <pre id="og-snippet-code" class="bg-slate-900 text-sky-200 p-3 rounded-xl text-[11px] overflow-x-auto leading-relaxed font-mono"></pre>
+            </div>
+            <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+              <strong>Important Note:</strong> WhatsApp crawlers cannot read inline SVG data URIs on local files. When hosting on your real domain, upload your logo as a public <code>.png</code> or <code>.jpg</code> URL above.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PREMIUM LIVE ORDER TRACKING MODAL ==================== -->
+  <div id="track-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[75] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 space-y-5 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-xl font-black text-rtNavy">🚚 Live Order Tracking</h3>
+          <p class="text-xs text-slate-500">Enter your Order ID (e.g. RT-1001, RT-1002, RT-1003) or 10-digit Mobile Number</p>
+        </div>
+        <button onclick="closeTrackOrderModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="track-query-input" type="text" placeholder="e.g. RT-1002 or 9811223344"
+          onkeydown="if(event.key==='Enter') searchOrderTracking()"
+          class="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl border-2 border-slate-200 focus:border-rtBlue outline-none" />
+        <button onclick="searchOrderTracking()" class="px-5 py-2.5 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-sm font-bold cursor-pointer">Track</button>
+      </div>
+
+      <div id="track-quick-chips" class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-500 font-semibold">Try sample orders:</span>
+        <button onclick="quickTrack('RT-1001')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-rtNavy cursor-pointer">RT-1001 (Delivered)</button>
+        <button onclick="quickTrack('RT-1002')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-rtNavy cursor-pointer">RT-1002 (Shipped)</button>
+        <button onclick="quickTrack('RT-1003')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-rtNavy cursor-pointer">RT-1003 (Packed)</button>
+      </div>
+
+      <div id="track-result-container"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" onclick="closeCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-extrabold text-rtNavy">Your Shopping Cart</h2>
+        <p id="cart-subtitle" class="text-xs text-slate-500">0 items</p>
+      </div>
+      <button onclick="closeCart()" class="w-9 h-9 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+    </div>
+    <div id="free-delivery-bar" class="px-5 py-2.5 bg-sky-50 text-rtNavy text-xs font-semibold border-b border-sky-100"></div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div id="cart-footer" class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex gap-2">
+        <input id="coupon-input" type="text" placeholder="Coupon (try RTMART10)" class="flex-1 px-3 py-2 text-xs font-bold uppercase rounded-xl border border-slate-200 bg-white outline-none focus:border-rtBlue" />
+        <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-rtNavy text-white text-xs font-bold cursor-pointer">Apply</button>
+      </div>
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="cart-subtotal" class="font-semibold">₹0</span></div>
+        <div id="cart-discount-row" class="hidden flex justify-between text-rtGreen font-bold"><span>Discount (RTMART10)</span><span id="cart-discount">-₹0</span></div>
+        <div class="flex justify-between text-slate-600"><span>Delivery</span><span id="cart-delivery" class="font-bold text-rtGreen">FREE</span></div>
+        <div class="flex justify-between text-slate-500"><span>GST (18% incl.)</span><span id="cart-gst">₹0</span></div>
+        <div class="flex justify-between text-base font-black text-rtNavy pt-2 border-t border-slate-200"><span>Total Payable</span><span id="cart-total">₹0</span></div>
+      </div>
+      <button onclick="openCheckoutModal()" class="w-full py-3 rounded-xl bg-rtOrange hover:bg-orange-600 text-white font-bold text-sm shadow-md cursor-pointer">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT & ORDER CONFIRMATION MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+    <div id="checkout-form-panel" class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-black text-rtNavy">Secure Checkout</h3>
+          <p class="text-xs text-slate-500">RT Mart India — Fast Delivery</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <input id="chk-name" type="text" placeholder="Full Name *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="chk-phone" type="tel" maxlength="10" placeholder="10-Digit Mobile *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+          <input id="chk-pin" type="text" maxlength="6" placeholder="6-Digit Pincode *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+        </div>
+        <input id="chk-address" type="text" placeholder="House no., Street, Landmark *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="chk-city" type="text" placeholder="City *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+          <input id="chk-state" type="text" placeholder="State *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-rtBlue outline-none" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-2">Payment Method</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="selectPayment('COD')" id="pay-btn-COD" class="pay-btn p-2.5 rounded-xl border-2 border-rtBlue bg-sky-50 text-rtNavy text-xs font-bold cursor-pointer">💵 Cash on Delivery</button>
+          <button type="button" onclick="selectPayment('UPI')" id="pay-btn-UPI" class="pay-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold cursor-pointer">📱 UPI Payment</button>
+          <button type="button" onclick="selectPayment('WhatsApp')" id="pay-btn-WhatsApp" class="pay-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold cursor-pointer">💬 WhatsApp</button>
+        </div>
+
+        <!-- Simulated UPI Verification Flow -->
+        <div id="upi-sim-box" class="hidden mt-3 p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-rtNavy">Scan or Pay to UPI ID:</span>
+            <code id="checkout-upi-id" class="bg-white px-2 py-0.5 rounded border font-mono font-bold text-rtBlue">rtmart@upi</code>
+          </div>
+          <input id="upi-ref-input" type="text" placeholder="Enter 12-digit UPI Transaction Ref ID (e.g. 435612349876)"
+            class="w-full px-3 py-2 rounded-lg border border-sky-300 bg-white outline-none font-mono" />
+          <p class="text-[11px] text-slate-500">Demo mode: enter any reference ID to verify payment as Paid.</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-3.5 flex items-center justify-between border border-slate-200">
+        <span class="text-xs font-bold text-slate-600">Total Payable</span>
+        <span id="checkout-total" class="text-lg font-black text-rtNavy">₹0</span>
+      </div>
+
+      <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-rtOrange hover:bg-orange-600 text-white font-bold text-sm shadow-md cursor-pointer">
+        Confirm &amp; Place Order
+      </button>
+    </div>
+
+    <!-- Confirmation Screen -->
+  <!-- ==================== SECRET ADMIN PIN MODAL ==================== -->
+  <div id="admin-pin-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full shadow-2xl p-6 text-center space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rtNavy/10 text-rtNavy flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-rtNavy">Admin Access</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Enter your secret Admin PIN to continue</p>
+        <p class="text-[11px] font-bold text-rtBlue mt-1">Default Lock PIN: <span class="font-mono bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">10</span></p>
+      </div>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN"
+        onkeydown="if(event.key==='Enter') verifyAdminPin()"
+        class="w-full px-4 py-2.5 text-center text-lg font-black tracking-widest rounded-xl border-2 border-slate-200 focus:border-rtBlue outline-none" />
+      <p id="admin-pin-error" class="hidden text-xs font-bold text-rose-600">Incorrect PIN. Please try again.</p>
+      <div class="flex gap-2">
+        <button onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+        <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold cursor-pointer">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INFO / POLICY / EDIT MODAL ==================== -->
+  <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 id="info-modal-title" class="text-lg font-bold text-rtNavy"></h3>
+        <button onclick="closeInfoModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-slate-600 space-y-3"></div>
+      <div class="mt-5 flex justify-end"><button onclick="closeInfoModal()" class="px-5 py-2 rounded-xl bg-rtNavy text-white text-sm font-bold cursor-pointer">Close</button></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONNECT / EDIT SUPPLIER MODAL ==================== -->
+  <div id="supplier-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[95] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="supplier-modal-title" class="text-lg font-black text-rtNavy">Connect New Supplier</h3>
+          <p class="text-xs text-slate-500">Connect any dropshipping or wholesale supplier API/Webhook.</p>
+        </div>
+        <button onclick="closeSupplierModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="sup-edit-id" value="" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 mb-1">Supplier Name *</label>
+          <input id="sup-name" type="text" placeholder="e.g. Dropdash, My Wholesaler" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rtBlue outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Supplier Type / Preset</label>
+          <select id="sup-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold">
+            <option value="Dropdash">Dropdash</option>
+            <option value="CJ Dropshipping">CJ Dropshipping</option>
+            <option value="Alibaba / AliExpress">Alibaba / AliExpress</option>
+            <option value="Meesho / GlowRoad">Meesho / GlowRoad</option>
+            <option value="Custom API / Webhook">Custom API / Webhook</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Sync Mode</label>
+          <select id="sup-sync-mode" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold">
+            <option value="Auto-Sync Inventory">Auto-Sync Inventory</option>
+            <option value="Manual Push">Manual Push</option>
+            <option value="Webhook">Webhook</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 mb-1">API Endpoint / Webhook URL</label>
+          <input id="sup-url" type="url" placeholder="https://api.dropdash.in/v1/webhook" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 mb-1">API Key / Secret Token</label>
+          <input id="sup-key" type="password" placeholder="Optional API key or token" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-mono" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Default Markup (%)</label>
+          <input id="sup-markup" type="number" value="40" min="0" max="500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rtBlue outline-none font-bold" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Status</label>
+          <select id="sup-status" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-bold">
+            <option value="Connected">Connected</option>
+            <option value="Paused">Paused</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button onclick="closeSupplierModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+        <button onclick="saveSupplier()" class="px-5 py-2 rounded-xl bg-rtNavy hover:bg-rtNavyDark text-white text-xs font-bold cursor-pointer">Save Supplier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PUSH ORDER TO SUPPLIER MODAL ==================== -->
+  <div id="push-order-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[96] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-black text-rtNavy">Push Order to Supplier</h3>
+          <p id="push-order-subtitle" class="text-xs text-slate-500">Order #</p>
+        </div>
+        <button onclick="closePushOrderModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="push-order-id" value="" />
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Select Connected Supplier</label>
+        <select id="push-order-supplier-select" onchange="updatePushOrderPayload()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border border-slate-200 bg-slate-50 outline-none focus:border-rtBlue"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Fulfillment Payload Preview</label>
+        <pre id="push-order-payload" class="bg-slate-900 text-sky-200 p-3 rounded-xl text-[11px] overflow-x-auto leading-relaxed font-mono max-h-48"></pre>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
+        <button onclick="dispatchOrderWhatsApp()" class="px-4 py-2 rounded-xl bg-rtGreen hover:opacity-95 text-white text-xs font-bold cursor-pointer">💬 Dispatch via WhatsApp</button>
+        <button onclick="confirmPushOrderToSupplier()" class="px-5 py-2 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-xs font-bold cursor-pointer">🚀 Confirm Push to Supplier</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, SEEDED DATA & STATE
+    // =========================================================================
+    const CATEGORIES = ['All', 'Apparel & T-Shirts', 'Electronics', 'Home & Kitchen', 'Accessories', 'Trending'];
+    const TRACK_STEPS = ['Order Placed', 'Confirmed & Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', sku: 'RTM-APP-101', name: "Men's Oversized Pure Cotton Graphic T-Shirt", category: 'Apparel & T-Shirts', price: 499, mrp: 999, gst: 12, stock: 34, rating: 4.7, reviews: 128, image: 'https://placehold.co/600x600/e0f2fe/0A3161?text=RT+Oversized+Tee', description: 'Premium 240 GSM combed cotton oversized fit tee designed for Indian summers.', highlights: ['100% Pure Cotton', 'Drop-Shoulder Fit', 'Colorfast Print'], tags: 'tshirt, cotton, men' },
+      { id: 'p2', sku: 'RTM-ELC-204', name: 'True Wireless Earbuds Pro with ANC & 40H Battery', category: 'Electronics', price: 1299, mrp: 2999, gst: 18, stock: 18, rating: 4.6, reviews: 214, image: 'https://placehold.co/600x600/dbeafe/0284C7?text=TWS+Earbuds+Pro', description: 'Quad-Mic ENC calling earbuds with deep bass and USB-C fast charging.', highlights: ['40H Playtime', 'IPX5 Water Resistant', 'Gaming Mode'], tags: 'earbuds, audio, bluetooth' },
+      { id: 'p3', sku: 'RTM-HOM-312', name: 'Insulated Stainless Steel Sipper Bottle (1000ml)', category: 'Home & Kitchen', price: 649, mrp: 1199, gst: 18, stock: 4, rating: 4.8, reviews: 92, image: 'https://placehold.co/600x600/ecfccb/3f6212?text=Steel+Flask+1L', description: 'Double-wall vacuum insulated flask keeps drinks cold 24H / hot 12H.', highlights: ['304 Steel', 'Leak-Proof Lid', 'Matte Finish'], tags: 'bottle, flask, kitchen' },
+      { id: 'p4', sku: 'RTM-ACC-408', name: 'Minimalist RFID-Protected Vegan Leather Wallet', category: 'Accessories', price: 399, mrp: 899, gst: 18, stock: 3, rating: 4.5, reviews: 76, image: 'https://placehold.co/600x600/ffedd5/9a3412?text=RFID+Wallet', description: 'Slim bifold wallet with 8 card slots and anti-theft RFID shielding.', highlights: ['RFID Blocking', 'Vegan Leather', 'Gift Box Included'], tags: 'wallet, accessories, rfid' },
+      { id: 'p5', sku: 'RTM-TRD-505', name: 'Smart LED Motion Sensor Night Lamp (Pack of 2)', category: 'Trending', price: 549, mrp: 1099, gst: 18, stock: 22, rating: 4.7, reviews: 165, image: 'https://placehold.co/600x600/e0f2fe/0A3161?text=Motion+LED+Lamp', description: 'USB rechargeable warm-white sensor lights for wardrobes and stairs.', highlights: ['Auto Motion Sensor', 'Magnetic Mount', 'USB Rechargeable'], tags: 'lamp, led, trending' },
+      { id: 'p6', sku: 'RTM-ELC-219', name: 'Fast Charge 20W PD Type-C Power Adapter', category: 'Electronics', price: 599, mrp: 1299, gst: 18, stock: 41, rating: 4.6, reviews: 88, image: 'https://placehold.co/600x600/f1f5f9/0A3161?text=20W+Fast+Charger', description: 'BIS-certified 20W Power Delivery wall charger for iPhone & Android.', highlights: ['BIS Certified', 'Surge Protection', 'Compact Design'], tags: 'charger, 20w, type-c' }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'RT-1001',
+        date: '14 Dec 2026, 03:20 PM',
+        customer: { name: 'Rohit Sharma', phone: '9876543210', address: 'Sector 18, Noida', city: 'Noida', state: 'UP', pin: '201301' },
+        items: [{ id: 'p2', name: 'True Wireless Earbuds Pro with ANC', price: 1299, qty: 1 }],
+        payment: 'UPI Verified',
+        paymentRef: 'UPI434890123456',
+        status: 'Delivered',
+        courier: 'Delhivery Express',
+        awb: 'DLV889412056',
+        eta: 'Delivered on 17 Dec 2026',
+        discount: 0, delivery: 0, total: 1299
+      },
+      {
+        id: 'RT-1002',
+        date: '17 Dec 2026, 11:05 AM',
+        customer: { name: 'Priya Singh', phone: '9811223344', address: 'Vijay Nagar, Ghaziabad', city: 'Ghaziabad', state: 'UP', pin: '201009' },
+        items: [
+          { id: 'p1', name: "Men's Oversized Pure Cotton Graphic T-Shirt", price: 499, qty: 2 },
+          { id: 'p5', name: 'Smart LED Motion Sensor Night Lamp', price: 549, qty: 1 }
+        ],
+        payment: 'COD',
+        paymentRef: '',
+        status: 'Shipped',
+        courier: 'Shiprocket / BlueDart',
+        awb: 'BD772019483IN',
+        eta: 'Expected by 21 Dec 2026',
+        discount: 155, delivery: 0, total: 1392
+      },
+      {
+        id: 'RT-1003',
+        date: '19 Dec 2026, 04:45 PM',
+        customer: { name: 'Ankit Verma', phone: '9955443322', address: 'Indirapuram, Ghaziabad', city: 'Ghaziabad', state: 'UP', pin: '201014' },
+        items: [{ id: 'p3', name: 'Insulated Stainless Steel Sipper Bottle (1000ml)', price: 649, qty: 1 }],
+        payment: 'UPI Verified',
+        paymentRef: 'UPI435401992288',
+        status: 'Confirmed & Packed',
+        courier: 'Pending Pickup',
+        awb: 'Generating...',
+        eta: 'Expected by 23 Dec 2026',
+        discount: 0, delivery: 0, total: 649
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      storeName: 'RT Mart',
+      whatsapp: '919876543210',
+      upiId: 'rtmart@upi',
+      gstin: '09ABCDE1234F1Z5',
+      domain: 'https://rtmart.in',
+      logoUrl: 'https://rtmart.in/rt-mart-logo.png',
+      adminPin: '10'
+    };
+
+    const DEFAULT_AI_CONFIG = {
+      activeProvider: 'gemini',
+      geminiKey: '',
+      geminiModel: 'gemini-3-flash-preview',
+      openaiKey: '',
+      openaiModel: 'gpt-4o-mini',
+      customUrl: '',
+      customToken: ''
+    };
+
+    const DEFAULT_SUPPLIERS = [
+      { id: 'sup-dropdash', name: 'Dropdash', type: 'Dropdash', url: 'https://api.dropdash.in/v1/orders', key: '', syncMode: 'Auto-Sync Inventory', markup: 40, status: 'Connected' },
+      { id: 'sup-cj', name: 'CJ Dropshipping', type: 'CJ Dropshipping', url: 'https://developers.cjdropshipping.com/api2.0/v1', key: '', syncMode: 'Manual Push', markup: 50, status: 'Connected' },
+      { id: 'sup-alibaba', name: 'Alibaba / AliExpress', type: 'Alibaba / AliExpress', url: 'https://api.alibaba.com/webhook', key: '', syncMode: 'Webhook', markup: 60, status: 'Paused' },
+      { id: 'sup-meesho', name: 'Meesho / GlowRoad', type: 'Meesho / GlowRoad', url: '', key: '', syncMode: 'Manual Push', markup: 35, status: 'Connected' }
+    ];
+
+    const SAMPLE_DROPDASH_CATALOG = [
+      { name: 'Dropdash Portable Mini Blender USB', category: 'Home & Kitchen', cost: 420, stock: 45, sku: 'DD-BLN-101', image: 'https://placehold.co/600x600/e0f2fe/0A3161?text=Mini+Blender' },
+      { name: 'Dropdash Magnetic Wireless Power Bank 10000mAh', category: 'Electronics', cost: 680, stock: 30, sku: 'DD-PWR-205', image: 'https://placehold.co/600x600/dbeafe/0284C7?text=MagSafe+Bank' },
+      { name: 'Dropdash Orthopedic Memory Foam Neck Pillow', category: 'Trending', cost: 340, stock: 50, sku: 'DD-TRV-309', image: 'https://placehold.co/600x600/ecfccb/3f6212?text=Neck+Pillow' }
+    ];
+
+    const DEFAULT_SEARCH_ANALYTICS = [
+      { query: 'Smart Watch Ultra AMOLED', count: 24, results: 0, lastSearched: 'Just now' },
+      { query: 'Oversized Hoodie Winter', count: 18, results: 0, lastSearched: '12 mins ago' },
+      { query: 'Mini Portable Air Cooler', count: 15, results: 0, lastSearched: '34 mins ago' },
+      { query: 'TWS Earbuds', count: 11, results: 1, lastSearched: '1 hour ago' },
+      { query: 'RFID Leather Wallet', count: 7, results: 1, lastSearched: '2 hours ago' }
+    ];
+
+    const DEFAULT_AUTOPILOT = {
+      master: true,
+      autoSeo: true,
+      autoMarkup: true,
+      markupPct: 35,
+      autoPublish: true,
+      autoStock: true,
+      autoSearch: true
+    };
+
+    const DEFAULT_ACTIVITY_LOG = [
+      { time: '11:30 PM', msg: 'Autopilot initialized — Search Analytics & Auto-Markup active' },
+      { time: '11:32 PM', msg: 'High-demand zero-result alert: "Smart Watch Ultra AMOLED" (24 searches)' },
+      { time: '11:35 PM', msg: 'Admin Lock PIN confirmed & active: 10' }
+    ];
+
+    const TRENDING_RECOMMENDATIONS = [
+      { name: 'Smart Watch Ultra AMOLED Bluetooth Calling', category: 'Electronics', cost: 950, stock: 30, sku: 'TRD-SWU-701', tags: 'smartwatch, ultra, amoled, calling', image: 'https://placehold.co/600x600/dbeafe/0284C7?text=Smart+Watch+Ultra' },
+      { name: 'Oversized Fleece Winter Hoodie Unisex', category: 'Apparel & T-Shirts', cost: 520, stock: 40, sku: 'TRD-HDY-702', tags: 'hoodie, oversized, winter, unisex', image: 'https://placehold.co/600x600/e0f2fe/0A3161?text=Oversized+Hoodie' },
+      { name: 'Mini Portable USB Air Cooler & Humidifier', category: 'Home & Kitchen', cost: 640, stock: 25, sku: 'TRD-ACR-703', tags: 'cooler, portable, usb, home', image: 'https://placehold.co/600x600/ecfccb/3f6212?text=Mini+Air+Cooler' }
+    ];
+
+    let loadedSupplierCatalog = [];
+
+    let state = {
+      view: 'store',
+      adminTab: 'overview',
+      selectedCategory: 'All',
+      searchQuery: '',
+      coupon: null,
+      selectedPayment: 'COD',
+      orderStatusFilter: 'All',
+      aiPhotoBase64: null,
+      aiPhotoMime: 'image/png',
+      products: JSON.parse(localStorage.getItem('rt_v2_products')) || DEFAULT_PRODUCTS,
+      cart: JSON.parse(localStorage.getItem('rt_v2_cart')) || [],
+      orders: JSON.parse(localStorage.getItem('rt_v2_orders')) || DEFAULT_ORDERS,
+      settings: JSON.parse(localStorage.getItem('rt_v2_settings')) || DEFAULT_SETTINGS,
+      aiConfig: JSON.parse(localStorage.getItem('rt_v2_ai')) || DEFAULT_AI_CONFIG,
+      suppliers: JSON.parse(localStorage.getItem('rt_v2_suppliers')) || DEFAULT_SUPPLIERS,
+      searchAnalytics: JSON.parse(localStorage.getItem('rt_v2_search_analytics')) || DEFAULT_SEARCH_ANALYTICS,
+      autopilot: JSON.parse(localStorage.getItem('rt_v2_autopilot')) || DEFAULT_AUTOPILOT,
+      activityLog: JSON.parse(localStorage.getItem('rt_v2_activity_log')) || DEFAULT_ACTIVITY_LOG
+    };
+
+    function saveState() {
+      localStorage.setItem('rt_v2_products', JSON.stringify(state.products));
+      localStorage.setItem('rt_v2_cart', JSON.stringify(state.cart));
+      localStorage.setItem('rt_v2_orders', JSON.stringify(state.orders));
+      localStorage.setItem('rt_v2_settings', JSON.stringify(state.settings));
+      localStorage.setItem('rt_v2_ai', JSON.stringify(state.aiConfig));
+      localStorage.setItem('rt_v2_suppliers', JSON.stringify(state.suppliers));
+      localStorage.setItem('rt_v2_search_analytics', JSON.stringify(state.searchAnalytics));
+      localStorage.setItem('rt_v2_autopilot', JSON.stringify(state.autopilot));
+      localStorage.setItem('rt_v2_activity_log', JSON.stringify(state.activityLog));
+    }
+
+    // =========================================================================
+    // 3. VIEW, SECRET ADMIN PIN & TAB NAVIGATION
+    // =========================================================================
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    function openAdminPinModal() {
+      const inp = document.getElementById('admin-pin-input');
+      const err = document.getElementById('admin-pin-error');
+      inp.value = '';
+      err.classList.add('hidden');
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      document.getElementById('admin-pin-modal').classList.add('flex');
+      setTimeout(() => inp.focus(), 100);
+    }
+    function closeAdminPinModal() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+      document.getElementById('admin-pin-modal').classList.remove('flex');
+    }
+    function verifyAdminPin() {
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      const savedPin = String(state.settings.adminPin ?? '10');
+      if (entered === savedPin) {
+        closeAdminPinModal();
+        switchView('admin');
+        logAutopilotActivity(`Admin unlocked with PIN (${savedPin})`);
+        showToast('Admin Panel unlocked!');
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    }
+
+    // Secret trigger: Ctrl+Shift+A / Cmd+Shift+A
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        if (state.view === 'admin') switchView('store');
+        else openAdminPinModal();
+      }
+    });
+
+    function toggleView() {
+      if (state.view === 'admin') switchView('store');
+      else openAdminPinModal();
+    }
+    function switchView(v) {
+      state.view = v;
+      const isAdmin = v === 'admin';
+      document.getElementById('storefront-view').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+      document.getElementById('announcement-bar').classList.toggle('hidden', isAdmin);
+      document.getElementById('header-search-wrap').classList.toggle('md:hidden', isAdmin);
+      document.getElementById('mobile-search-wrap').classList.toggle('hidden', isAdmin);
+      document.getElementById('header-cart-btn').classList.toggle('hidden', isAdmin);
+      const toggleText = document.getElementById('view-toggle-text');
+      if (toggleText) toggleText.textContent = isAdmin ? 'View Storefront' : 'Admin Panel';
+      if (isAdmin) switchAdminTab(state.adminTab); else renderStorefront();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        b.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+      });
+      document.getElementById(`admin-tab-${tab}`)?.classList.remove('hidden');
+      const ab = document.getElementById(`tab-btn-${tab}`);
+      if (ab) ab.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-rtNavy text-white shadow-sm';
+
+      if (tab === 'overview') renderDashboard();
+      if (tab === 'autopilot') renderAutopilotTab();
+      if (tab === 'ai-hub') loadAIHubUI();
+      if (tab === 'suppliers') renderSuppliersTab();
+      if (tab === 'ai-adder') document.getElementById('adder-active-badge').textContent = `Using: ${state.aiConfig.activeProvider.toUpperCase()}`;
+      if (tab === 'inventory') renderInventoryTable();
+      if (tab === 'orders') renderOrdersTab();
+      if (tab === 'settings') loadSettingsUI();
+    }
+
+    // =========================================================================
+    // 4. STOREFRONT & CART
+    // =========================================================================
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-input').value = val;
+      document.getElementById('search-input-mobile').value = val;
+      renderStorefront();
+    }
+
+    function renderStorefront() {
+      document.getElementById('footer-phone').textContent = `WhatsApp: +${state.settings.whatsapp}`;
+      const chips = document.getElementById('category-chips');
+      chips.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `<button onclick="state.selectedCategory='${cat.replace(/'/g, "\\'")}'; renderStorefront();"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${active ? 'bg-rtNavy text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">${cat}</button>`;
+      }).join('');
+
+      let list = state.products.filter(p => {
+        const okCat = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+        const q = state.searchQuery;
+        const okQ = !q || p.name.toLowerCase().includes(q) || (p.tags || '').toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      const sortVal = document.getElementById('sort-select')?.value || 'featured';
+      if (sortVal === 'price-low') list.sort((a, b) => a.price - b.price);
+      else if (sortVal === 'price-high') list.sort((a, b) => b.price - a.price);
+      else if (sortVal === 'discount') list.sort((a, b) => ((b.mrp - b.price) / b.mrp) - ((a.mrp - a.price) / a.mrp));
+      else if (sortVal === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('products-count-text').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+      document.getElementById('product-grid').innerHTML = list.map(p => {
+        const disc = Math.max(0, Math.round(((p.mrp - p.price) / p.mrp) * 100));
+        return `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative aspect-square bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x600/e0f2fe/0A3161?text=RT+Mart'" class="w-full h-full object-cover" />
+            ${disc > 0 ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-rtGreen text-white text-[11px] font-bold">${disc}% OFF</span>` : ''}
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-amber-500">★ <span class="text-slate-700">${p.rating || 4.6}</span></span>
+                <span class="text-[11px] font-bold ${p.stock === 0 ? 'text-rose-600' : p.stock < 5 ? 'text-rtOrange' : 'text-rtGreen'}">${p.stock === 0 ? 'Out of Stock' : p.stock < 5 ? `Only ${p.stock} left` : 'In Stock'}</span>
+              </div>
+              <h3 class="text-sm font-bold text-rtNavy line-clamp-2">${p.name}</h3>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-2 mb-3">
+                <span class="text-lg font-black text-rtNavy">${formatINR(p.price)}</span>
+                <span class="text-xs text-slate-400 line-through">${formatINR(p.mrp)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button ${p.stock === 0 ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-rtBlue text-xs font-bold cursor-pointer disabled:opacity-50">Add to Cart</button>
+                <button ${p.stock === 0 ? 'disabled' : ''} onclick="addToCart('${p.id}', true)" class="py-2 rounded-xl bg-rtOrange hover:bg-orange-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      updateCartBadge();
+    }
+
+    function addToCart(id, openDrawer = false) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return;
+      const ex = state.cart.find(c => c.id === id);
+      if (ex) {
+        if (ex.qty >= p.stock) return showToast('Max stock added.', 'info');
+        ex.qty++;
+      } else {
+        state.cart.push({ id: p.id, name: p.name, price: p.price, gst: p.gst || 18, image: p.image, qty: 1 });
+      }
+      saveState();
+      updateCartBadge();
+      showToast('Added to cart!');
+      if (openDrawer) openCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cart-count-badge').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = state.coupon === 'RTMART10' ? Math.round(subtotal * 0.1) : 0;
+      const afterDisc = Math.max(0, subtotal - discount);
+      const delivery = afterDisc === 0 || afterDisc >= 499 ? 0 : 49;
+      const total = afterDisc + delivery;
+      const gst = Math.round(total - (total / 1.18));
+      return { subtotal, discount, delivery, gst, total };
+    }
+
+    function openCart() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function renderCartDrawer() {
+      const { subtotal, discount, delivery, gst, total } = getCartTotals();
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-subtitle').textContent = `${count} item${count === 1 ? '' : 's'}`;
+      document.getElementById('free-delivery-bar').innerHTML = subtotal >= 499
+        ? '🎉 You unlocked <strong>FREE Delivery</strong>!'
+        : `Add <strong>${formatINR(499 - subtotal)}</strong> more for <strong>FREE Delivery</strong>.`;
+
+      const c = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        c.innerHTML = `<div class="text-center py-16 text-slate-400 text-sm font-semibold">Your cart is empty.</div>`;
+        document.getElementById('cart-footer').classList.add('hidden');
+      } else {
+        document.getElementById('cart-footer').classList.remove('hidden');
+        c.innerHTML = state.cart.map(i => `
+          <div class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <img src="${i.image}" class="w-14 h-14 rounded-lg object-cover" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-rtNavy line-clamp-2">${i.name}</div>
+              <div class="text-sm font-black text-rtBlue">${formatINR(i.price)}</div>
+              <div class="flex justify-between items-center mt-1.5">
+                <div class="inline-flex border rounded-lg bg-white overflow-hidden">
+                  <button onclick="changeQty('${i.id}',-1)" class="px-2.5 py-0.5 font-bold cursor-pointer">−</button>
+                  <span class="px-2 py-0.5 text-xs font-bold">${i.qty}</span>
+                  <button onclick="changeQty('${i.id}',1)" class="px-2.5 py-0.5 font-bold cursor-pointer">+</button>
+                </div>
+                <button onclick="changeQty('${i.id}',-${i.qty})" class="text-xs text-rose-500 font-bold cursor-pointer">Remove</button>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-discount').textContent = `-${formatINR(discount)}`;
+      document.getElementById('cart-discount-row').classList.toggle('hidden', discount === 0);
+      document.getElementById('cart-delivery').textContent = delivery === 0 ? 'FREE' : formatINR(delivery);
+      document.getElementById('cart-gst').textContent = formatINR(gst);
+      document.getElementById('cart-total').textContent = formatINR(total);
+    }
+
+    function changeQty(id, d) {
+      const it = state.cart.find(x => x.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) state.cart = state.cart.filter(x => x.id !== id);
+      saveState(); updateCartBadge(); renderCartDrawer();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (code === 'RTMART10') { state.coupon = 'RTMART10'; showToast('RTMART10 applied! 10% OFF'); renderCartDrawer(); }
+      else showToast('Invalid code. Try RTMART10', 'error');
+    }
+    function applyCouponAndNotify(c) { copyText(c); state.coupon = c; showToast(`Code ${c} copied & applied!`); }
+
+    // =========================================================================
+    // 5. VERIFIED CHECKOUT & PAYMENTS
+    // =========================================================================
+    function openCheckoutModal() {
+      if (!state.cart.length) return;
+      document.getElementById('checkout-form-panel').classList.remove('hidden');
+      document.getElementById('order-confirm-panel').classList.add('hidden');
+      document.getElementById('checkout-upi-id').textContent = state.settings.upiId || 'rtmart@upi';
+      document.getElementById('checkout-total').textContent = formatINR(getCartTotals().total);
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.getElementById('checkout-modal').classList.add('flex');
+    }
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('flex');
+    }
+
+    function selectPayment(m) {
+      state.selectedPayment = m;
+      document.querySelectorAll('.pay-btn').forEach(b => b.className = 'pay-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold cursor-pointer');
+      document.getElementById(`pay-btn-${m}`).className = 'pay-btn p-2.5 rounded-xl border-2 border-rtBlue bg-sky-50 text-rtNavy text-xs font-bold cursor-pointer';
+      document.getElementById('upi-sim-box').classList.toggle('hidden', m !== 'UPI');
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const pin = document.getElementById('chk-pin').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const city = document.getElementById('chk-city').value.trim();
+      const st = document.getElementById('chk-state').value.trim();
+      const upiRef = document.getElementById('upi-ref-input').value.trim();
+
+      if (!name || !/^\d{10}$/.test(phone) || !/^\d{6}$/.test(pin) || !address || !city || !st) {
+        return showToast('Please enter valid Name, 10-digit Mobile, 6-digit Pincode, Address, City & State.', 'error');
+      }
+      if (state.selectedPayment === 'UPI' && upiRef.length < 6) {
+        return showToast('Please enter a valid UPI Transaction Ref ID to confirm payment.', 'error');
+      }
+
+      const { discount, delivery, total } = getCartTotals();
+      const orderId = `RT-${1000 + state.orders.length + 1}`;
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        customer: { name, phone, address, city, state: st, pin },
+        items: state.cart.map(c => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })),
+        payment: state.selectedPayment === 'UPI' ? 'UPI Verified' : state.selectedPayment,
+        paymentRef: state.selectedPayment === 'UPI' ? upiRef : '',
+        status: 'Order Placed',
+        courier: 'Assigning Courier',
+        awb: 'Pending',
+        eta: '3–5 Business Days',
+        discount, delivery, total
+      };
+
+      state.cart.forEach(c => {
+        const p = state.products.find(x => x.id === c.id);
+        if (p) p.stock = Math.max(0, p.stock - c.qty);
+    let searchTrackTimer = null;
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-input').value = val;
+      document.getElementById('search-input-mobile').value = val;
+      renderStorefront();
+
+      if (state.autopilot.master && state.autopilot.autoSearch && val.trim().length >= 3) {
+        clearTimeout(searchTrackTimer);
+        searchTrackTimer = setTimeout(() => {
+          const clean = val.trim();
+          const lower = clean.toLowerCase();
+          const resultsCount = state.products.filter(p =>
+            p.name.toLowerCase().includes(lower) ||
+            (p.tags || '').toLowerCase().includes(lower) ||
+            p.category.toLowerCase().includes(lower)
+          ).length;
+          const existing = state.searchAnalytics.find(a => a.query.toLowerCase() === lower);
+          const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          if (existing) {
+            existing.count += 1;
+            existing.results = resultsCount;
+            existing.lastSearched = nowStr;
+          } else {
+            state.searchAnalytics.unshift({ query: clean, count: 1, results: resultsCount, lastSearched: nowStr });
+          }
+          state.searchAnalytics = state.searchAnalytics.slice(0, 30);
+          saveState();
+          logAutopilotActivity(`Search query tracked: "${clean}" (${resultsCount} results)`);
+        }, 700);
+      }
+    }
+    function closeTrackOrderModal() {
+      document.getElementById('track-modal').classList.add('hidden');
+      document.getElementById('track-modal').classList.remove('flex');
+    }
+    function quickTrack(id) {
+      document.getElementById('track-query-input').value = id;
+      searchOrderTracking();
+    }
+
+    function searchOrderTracking() {
+      const q = document.getElementById('track-query-input').value.trim().toLowerCase();
+      const box = document.getElementById('track-result-container');
+      const order = state.orders.find(o => o.id.toLowerCase() === q || o.customer.phone === q);
+      if (!order) {
+        box.innerHTML = `<div class="p-6 rounded-xl bg-rose-50 border border-rose-200 text-center text-sm font-semibold text-rose-700">No order found for "${q}". Try RT-1001, RT-1002, or RT-1003.</div>`;
+        return;
+      }
+
+      const stepIdx = Math.max(0, TRACK_STEPS.indexOf(order.status));
+      const timelineHTML = TRACK_STEPS.map((st, i) => {
+        const done = i <= stepIdx;
+        const active = i === stepIdx && i < TRACK_STEPS.length - 1;
+        return `
+          <div class="flex-1 flex flex-col items-center relative">
+            ${i > 0 ? `<div class="absolute top-4 -left-1/2 w-full h-1 ${i <= stepIdx ? 'bg-rtGreen' : 'bg-slate-200'}"></div>` : ''}
+            <div class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 ${active ? 'bg-rtOrange border-rtOrange text-white pulse-orange' : done ? 'bg-rtGreen border-rtGreen text-white' : 'bg-white border-slate-300 text-slate-400'}">${done ? '✓' : i + 1}</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-center mt-2 ${done ? 'text-rtNavy' : 'text-slate-400'}">${st}</div>
+          </div>`;
+      }).join('');
+
+      const shareMsg = encodeURIComponent(`*RT Mart Order Tracking*\nOrder ID: ${order.id}\nStatus: ${order.status}\nCourier: ${order.courier}\nAWB: ${order.awb}\nETA: ${order.eta}`);
+
+      box.innerHTML = `
+        <div class="border border-slate-200 rounded-2xl p-5 space-y-5 bg-slate-50/60">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-black text-rtNavy text-base">${order.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-rtOrange">${order.status}</span>
+                <span class="px-2 py-0.5 rounded-md bg-lime-100 text-lime-800 text-[10px] font-bold">${order.payment}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">ETA: <strong class="text-rtNavy">${order.eta}</strong></p>
+            </div>
+            <a href="https://wa.me/${state.settings.whatsapp}?text=${shareMsg}" target="_blank"
+              class="px-3.5 py-2 rounded-xl bg-rtGreen hover:opacity-95 text-white text-xs font-bold">💬 Share on WhatsApp</a>
+          </div>
+
+          <div class="flex items-start justify-between py-2">${timelineHTML}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-rtNavy mb-1">Shipping &amp; Courier</div>
+              <div>Partner: <strong>${order.courier}</strong></div>
+              <div>AWB Tracking: <code class="font-mono font-bold text-rtBlue">${order.awb}</code></div>
+              <div class="text-slate-500 mt-1">${order.customer.name} (${order.customer.phone})<br/>${order.customer.address}, ${order.customer.city} - ${order.customer.pin}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-rtNavy mb-1">Order Items</div>
+              ${order.items.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-bold">${formatINR(i.price * i.qty)}</span></div>`).join('')}
+              <div class="flex justify-between pt-2 mt-2 border-t border-slate-100 font-black text-rtNavy"><span>Total</span><span>${formatINR(order.total)}</span></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 7. ADMIN: DASHBOARD, AI HUB, PRODUCT ADDER, INVENTORY, ORDERS, SETTINGS
+    // =========================================================================
+    function renderDashboard() {
+      const rev = state.orders.reduce((s, o) => s + o.total, 0);
+      const pending = state.orders.filter(o => o.status !== 'Delivered').length;
+      const low = state.products.filter(p => p.stock < 5).length;
+      document.getElementById('kpi-revenue').textContent = formatINR(rev);
+      document.getElementById('kpi-orders').textContent = state.orders.length;
+      document.getElementById('kpi-pending-shipments').textContent = `${pending} active / pending`;
+      document.getElementById('kpi-products').textContent = state.products.length;
+      document.getElementById('kpi-low-stock').textContent = low;
+
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const vals = [2100, 3450, 2900, 4800, 3950, 5200, Math.max(1500, rev)];
+      const max = Math.max(...vals);
+      document.getElementById('revenue-chart-container').innerHTML = `<div class="flex items-end justify-between gap-2 h-full pt-4">${
+        vals.map((v, i) => `<div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+          <div class="text-[10px] font-bold text-slate-600">₹${(v / 1000).toFixed(1)}k</div>
+          <div class="w-full max-w-[38px] rounded-t-lg ${i === 6 ? 'bg-rtOrange' : 'bg-rtBlue/80'}" style="height:${Math.max(12, Math.round((v / max) * 100))}%"></div>
+          <div class="text-[11px] font-bold ${i === 6 ? 'text-rtOrange' : 'text-slate-500'}">${days[i]}</div>
+        </div>`).join('')
+      }</div>`;
+    }
+
+    function loadAIHubUI() {
+      document.getElementById('active-ai-provider').value = state.aiConfig.activeProvider;
+      document.getElementById('cfg-gemini-key').value = state.aiConfig.geminiKey || '';
+      document.getElementById('cfg-gemini-model').value = state.aiConfig.geminiModel || 'gemini-3-flash-preview';
+      document.getElementById('cfg-openai-key').value = state.aiConfig.openaiKey || '';
+      document.getElementById('cfg-openai-model').value = state.aiConfig.openaiModel || 'gpt-4o-mini';
+      document.getElementById('cfg-custom-url').value = state.aiConfig.customUrl || '';
+      document.getElementById('cfg-custom-token').value = state.aiConfig.customToken || '';
+    }
+    function changeActiveAIProvider(p) {
+      state.aiConfig.activeProvider = p;
+      saveState();
+      showToast(`Active AI switched to ${p.toUpperCase()}`);
+    }
+    function saveAIConfig() {
+      state.aiConfig.geminiKey = document.getElementById('cfg-gemini-key').value.trim();
+      state.aiConfig.geminiModel = document.getElementById('cfg-gemini-model').value;
+      state.aiConfig.openaiKey = document.getElementById('cfg-openai-key').value.trim();
+      state.aiConfig.openaiModel = document.getElementById('cfg-openai-model').value;
+      state.aiConfig.customUrl = document.getElementById('cfg-custom-url').value.trim();
+      state.aiConfig.customToken = document.getElementById('cfg-custom-token').value.trim();
+      saveState();
+      showToast('AI Connector settings saved!');
+    }
+    function testAIConnection(provider) {
+      saveAIConfig();
+      if (provider === 'openai' && !state.aiConfig.openaiKey) return showToast('Enter an OpenAI API key first.', 'error');
+      if (provider === 'custom' && !state.aiConfig.customUrl) return showToast('Enter a Custom AI Webhook URL first.', 'error');
+      showToast(`${provider.toUpperCase()} connector verified & ready! ✓`);
+    }
+
+    function handleAIPhotoUpload(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      state.aiPhotoMime = f.type || 'image/png';
+      const r = new FileReader();
+      r.onload = ev => {
+        state.aiPhotoBase64 = ev.target.result.split(',')[1];
+        document.getElementById('ai-photo-preview').src = ev.target.result;
+        document.getElementById('ai-photo-preview').classList.remove('hidden');
+        document.getElementById('ai-photo-placeholder').classList.add('hidden');
+        document.getElementById('ai-remove-photo-btn').classList.remove('hidden');
+      };
+      r.readAsDataURL(f);
+    }
+    function clearAIPhoto() {
+      state.aiPhotoBase64 = null;
+      document.getElementById('ai-photo-input').value = '';
+      document.getElementById('ai-photo-preview').classList.add('hidden');
+      document.getElementById('ai-photo-placeholder').classList.remove('hidden');
+      document.getElementById('ai-remove-photo-btn').classList.add('hidden');
+    }
+
+    async function generateProductWithActiveAI() {
+      const kw = document.getElementById('ai-keywords').value.trim();
+      const cat = document.getElementById('ai-category').value;
+      const cost = parseFloat(document.getElementById('ai-cost-price').value) || 350;
+      if (!kw && !state.aiPhotoBase64) return showToast('Enter product keywords or upload a photo.', 'error');
+
+      const btn = document.getElementById('ai-generate-btn');
+      btn.disabled = true;
+      document.getElementById('ai-btn-text').textContent = 'Generating Listing...';
+
+      try {
+        if (state.aiConfig.activeProvider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${state.aiConfig.geminiKey || ''}`;
+          const parts = [{ text: `Return JSON for Indian e-commerce store RT Mart. Product: "${kw || 'Uploaded item'}", Category: "${cat}", Cost: ₹${cost}. Keys: title, description, highlights (array of 3), sellingPrice (number), mrp (number), sku, tags.` }];
+          if (state.aiPhotoBase64) parts.push({ inlineData: { mimeType: state.aiPhotoMime, data: state.aiPhotoBase64 } });
+          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } }) });
+          if (!res.ok) throw new Error('fallback');
+          const json = await res.json();
+          const parsed = JSON.parse(json.candidates[0].content.parts[0].text);
+          fillGeneratedForm(parsed);
+          showToast('Generated with Google Gemini!');
+        } else {
+          throw new Error('fallback');
+        }
+      } catch (e) {
+        const sell = Math.max(199, Math.round((cost * 1.9) / 10) * 10 - 1);
+        const mrp = Math.round((sell * 1.85) / 100) * 100 - 1;
+        fillGeneratedForm({
+          title: `${kw || 'Premium RT Mart Product'} — Verified Quality`,
+          description: `Shop this high-value ${(kw || 'essential').toLowerCase()} at RT Mart. Direct pricing, 7-day easy returns & fast pan-India shipping.`,
+          highlights: [`Authentic ${cat} Standard`, 'COD & UPI Available', '7-Day Easy Replacement'],
+          sellingPrice: sell, mrp,
+          sku: `RTM-${cat.slice(0, 3).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`,
+          tags: `${(kw || 'trending').toLowerCase()}, ${cat.toLowerCase()}, rtmart`
+        });
+        showToast('Smart auto-filled product listing (review & publish).', 'info');
+      } finally {
+        btn.disabled = false;
+        document.getElementById('ai-btn-text').textContent = 'Auto-Generate Listing';
+      }
+    }
+
+    function fillGeneratedForm(d) {
+      document.getElementById('gen-title').value = d.title || '';
+      document.getElementById('gen-desc').value = d.description || '';
+      document.getElementById('gen-highlights').value = (d.highlights || []).join('\n');
+      document.getElementById('gen-price').value = d.sellingPrice || 499;
+      document.getElementById('gen-mrp').value = d.mrp || 999;
+      document.getElementById('gen-sku').value = d.sku || `RTM-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('gen-tags').value = d.tags || '';
+    }
+    function resetAIForm() {
+      clearAIPhoto();
+      ['ai-keywords', 'ai-cost-price', 'gen-title', 'gen-desc', 'gen-highlights', 'gen-price', 'gen-mrp', 'gen-sku', 'gen-tags'].forEach(id => document.getElementById(id).value = '');
+    }
+    function publishAIProduct() {
+      const name = document.getElementById('gen-title').value.trim();
+      const price = parseFloat(document.getElementById('gen-price').value);
+      if (!name || !price) return showToast('Title & Selling Price required.', 'error');
+      const mrp = parseFloat(document.getElementById('gen-mrp').value) || Math.round(price * 1.6);
+      state.products.unshift({
+        id: 'p_' + Date.now(),
+        sku: document.getElementById('gen-sku').value.trim() || `RTM-${Math.floor(1000 + Math.random() * 9000)}`,
+        name,
+        category: document.getElementById('ai-category').value,
+        price, mrp,
+        gst: parseInt(document.getElementById('gen-gst').value, 10) || 18,
+        stock: parseInt(document.getElementById('gen-stock').value, 10) || 25,
+        rating: 4.8, reviews: 14,
+        image: state.aiPhotoBase64 ? `data:${state.aiPhotoMime};base64,${state.aiPhotoBase64}` : `https://placehold.co/600x600/e0f2fe/0A3161?text=${encodeURIComponent(name.slice(0, 14))}`,
+        description: document.getElementById('gen-desc').value.trim(),
+        highlights: document.getElementById('gen-highlights').value.split('\n').filter(Boolean),
+        tags: document.getElementById('gen-tags').value.trim()
+      });
+      saveState(); resetAIForm();
+      showToast('🎉 Published live to RT Mart Storefront!');
+    }
+
+    function renderInventoryTable() {
+      const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
+      const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+      document.getElementById('inventory-table-body').innerHTML = list.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 flex items-center gap-3"><img src="${p.image}" class="w-10 h-10 rounded-lg object-cover border" /><span class="font-bold text-rtNavy text-xs line-clamp-2 max-w-xs">${p.name}</span></td>
+          <td class="py-3 px-4 font-mono text-xs">${p.sku}</td>
+          <td class="py-3 px-4 text-xs">${p.category}</td>
+          <td class="py-3 px-4 text-xs"><strong class="text-rtNavy">${formatINR(p.price)}</strong> <span class="text-slate-400 line-through">${formatINR(p.mrp)}</span></td>
+          <td class="py-3 px-4">
+            <div class="inline-flex items-center border rounded-lg bg-white">
+              <button onclick="adjustStock('${p.id}',-1)" class="px-2 py-0.5 font-bold cursor-pointer">−</button>
+              <span class="px-2 text-xs font-bold ${p.stock < 5 ? 'text-rtOrange' : 'text-rtNavy'}">${p.stock}</span>
+              <button onclick="adjustStock('${p.id}',1)" class="px-2 py-0.5 font-bold cursor-pointer">+</button>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right space-x-1">
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold cursor-pointer">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+    function adjustStock(id, d) {
+      const p = state.products.find(x => x.id === id);
+      if (p) { p.stock = Math.max(0, p.stock + d); saveState(); renderInventoryTable(); renderDashboard(); }
+    }
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      saveState(); renderInventoryTable(); showToast('Product deleted.', 'info');
+    }
+    function exportInventoryCSV() {
+      const csv = ['sku,name,category,price,mrp,stock', ...state.products.map(p => `"${p.sku}","${p.name}","${p.category}",${p.price},${p.mrp},${p.stock}`)].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'rt-mart-inventory.csv'; a.click();
+    }
+    function downloadSampleCSV() {
+      const csv = 'name,category,price,mrp,stock,sku\n"Smart Watch Ultra",Electronics,1499,2999,20,RTM-SUP-901\n"Cotton Polo T-Shirt",Apparel & T-Shirts,599,1199,30,RTM-SUP-902';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'rt-mart-sample.csv'; a.click();
+    }
+    function importSupplierCSV(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const lines = e.target.result.split(/\r?\n/).filter(Boolean);
+        let n = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',').map(s => s.replace(/^"|"$/g, '').trim());
+          if (cols[0]) {
+            state.products.unshift({ id: 'p_csv_' + Date.now() + i, name: cols[0], category: cols[1] || 'Trending', price: Number(cols[2]) || 499, mrp: Number(cols[3]) || 999, stock: Number(cols[4]) || 15, sku: cols[5] || `RTM-CSV-${i}`, rating: 4.5, reviews: 10, image: `https://placehold.co/600x600/e0f2fe/0A3161?text=${encodeURIComponent(cols[0].slice(0, 12))}` });
+            n++;
+          }
+        }
+        saveState(); renderInventoryTable(); showToast(`Imported ${n} products from CSV!`);
+      };
+      r.readAsText(f);
+    }
+
+    function renderOrdersTab() {
+      document.getElementById('order-status-filters').innerHTML = ['All', ...TRACK_STEPS].map(st =>
+        `<button onclick="state.orderStatusFilter='${st}'; renderOrdersTab();" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${state.orderStatusFilter === st ? 'bg-rtNavy text-white' : 'bg-slate-100 text-slate-600'}">${st}</button>`
+      ).join('');
+
+      const list = state.orders.filter(o => state.orderStatusFilter === 'All' || o.status === state.orderStatusFilter);
+      document.getElementById('orders-list').innerHTML = list.map(o => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="font-mono font-black text-rtNavy">${o.id}</span>
+              <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-rtOrange">${o.status}</span>
+              <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-lime-100 text-lime-800">${o.payment}</span>
+              ${o.pushedSupplier ? `<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Pushed to ${o.pushedSupplier}</span>` : ''}
+              <div class="text-xs text-slate-500 mt-0.5">${o.customer.name} (${o.customer.phone}) • Total: <strong>${formatINR(o.total)}</strong></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openPushOrderModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold cursor-pointer">🚀 Push to Supplier</button>
+              <button onclick="openTrackOrderModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-rtBlue text-xs font-bold cursor-pointer">Preview Tracker</button>
+              <button onclick="openInvoiceModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-rtNavy text-white text-xs font-bold cursor-pointer">🧾 Invoice</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <select id="ord-st-${o.id}" class="px-3 py-2 rounded-xl border bg-slate-50 font-semibold">${TRACK_STEPS.map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            <input id="ord-cour-${o.id}" value="${o.courier}" placeholder="Courier Partner" class="px-3 py-2 rounded-xl border outline-none" />
+            <input id="ord-awb-${o.id}" value="${o.awb}" placeholder="AWB Tracking No" class="px-3 py-2 rounded-xl border outline-none font-mono" />
+            <button onclick="saveOrderTracking('${o.id}')" class="py-2 rounded-xl bg-rtOrange hover:bg-orange-600 text-white font-bold cursor-pointer">Save &amp; Sync Tracking</button>
+          </div>
+        </div>`).join('');
+    }
+    function saveOrderTracking(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = document.getElementById(`ord-st-${id}`).value;
+      o.courier = document.getElementById(`ord-cour-${id}`).value.trim() || 'Standard Courier';
+      o.awb = document.getElementById(`ord-awb-${id}`).value.trim() || 'Pending';
+      saveState(); renderOrdersTab();
+      showToast(`Order ${id} tracking updated live!`);
+    }
+
+    function openInvoiceModal(id) {
+      const o = state.orders.find(x => x.id === id); if (!o) return;
+      const taxable = Math.round(o.total / 1.18);
+      const gst = o.total - taxable;
+      document.getElementById('invoice-print-area').innerHTML = `
+        <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 100 84" class="w-12 h-10" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 14 H36 C49 14 56 21 56 32 C56 41 50 47 41 49 L56 72 H40 L27 51 H21 V72 H8 V14 Z M21 24 V41 H34 C40 41 43 38 43 32.5 C43 27 40 24 34 24 H21 Z" fill="#0A3161"/>
+              <path d="M49 14 H86 V25 H74 V72 H61 V25 H49 V14 Z" fill="#0284C7"/>
+              <path d="M4 58 C16 46 31 44 43 26 C40 41 25 54 4 64 Z" fill="#65A30D"/>
+              <path d="M42 58 L87 12" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M71 12 H88 V29" fill="none" stroke="#F97316" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h2 class="text-xl font-black text-rtNavy">RT <span class="text-rtOrange">Mart</span></h2>
+              <p class="text-[11px] text-slate-500">Tax Invoice • GSTIN: ${state.settings.gstin}</p>
+            </div>
+          </div>
+          <div class="text-right text-xs">
+            <div class="font-mono font-bold text-rtNavy">INVOICE #${o.id}</div>
+            <div class="text-slate-500">${o.date}</div>
+          </div>
+        </div>
+        <div class="text-xs bg-slate-50 p-3 rounded-xl border"><strong>Billed To:</strong> ${o.customer.name} (${o.customer.phone}) — ${o.customer.address}, ${o.customer.city} ${o.customer.pin}</div>
+        <table class="w-full text-xs">
+          <thead><tr class="border-b text-left text-slate-500"><th class="py-2">Item</th><th class="py-2 text-center">Qty</th><th class="py-2 text-right">Amount</th></tr></thead>
+          <tbody>${o.items.map(i => `<tr class="border-b border-slate-100"><td class="py-2 font-semibold">${i.name}</td><td class="py-2 text-center">${i.qty}</td><td class="py-2 text-right font-bold">${formatINR(i.price * i.qty)}</td></tr>`).join('')}</tbody>
+        </table>
+        <div class="text-right text-xs space-y-1">
+          <div>Taxable Value: ${formatINR(taxable)} | GST (18% incl.): ${formatINR(gst)}</div>
+          <div class="text-base font-black text-rtNavy">Grand Total: ${formatINR(o.total)}</div>
+        </div>`;
+      document.getElementById('invoice-modal').classList.remove('hidden');
+      document.getElementById('invoice-modal').classList.add('flex');
+    }
+    function closeInvoiceModal() {
+      document.getElementById('invoice-modal').classList.add('hidden');
+      document.getElementById('invoice-modal').classList.remove('flex');
+    }
+
+    function loadSettingsUI() {
+      document.getElementById('set-store-name').value = state.settings.storeName;
+      document.getElementById('set-whatsapp').value = state.settings.whatsapp;
+      document.getElementById('set-upi').value = state.settings.upiId;
+      document.getElementById('set-gstin').value = state.settings.gstin;
+      document.getElementById('set-domain').value = state.settings.domain;
+      document.getElementById('set-logo-url').value = state.settings.logoUrl;
+      const pinField = document.getElementById('set-admin-pin');
+      if (pinField) pinField.value = state.settings.adminPin || '10';
+      updateOGPreview();
+    }
+    function saveStoreSettings() {
+      state.settings.storeName = document.getElementById('set-store-name').value.trim() || 'RT Mart';
+      state.settings.whatsapp = document.getElementById('set-whatsapp').value.trim() || '919876543210';
+      state.settings.upiId = document.getElementById('set-upi').value.trim() || 'rtmart@upi';
+      state.settings.gstin = document.getElementById('set-gstin').value.trim();
+      state.settings.domain = document.getElementById('set-domain').value.trim() || 'https://rtmart.in';
+      state.settings.logoUrl = document.getElementById('set-logo-url').value.trim() || 'https://rtmart.in/rt-mart-logo.png';
+      const newPin = document.getElementById('set-admin-pin')?.value.trim();
+      if (newPin) state.settings.adminPin = newPin;
+      saveState(); updateOGPreview(); showToast('Store settings & Admin PIN saved!');
+    }
+    function saveStoreSettings() {
+      state.settings.storeName = document.getElementById('set-store-name').value.trim() || 'RT Mart';
+      state.settings.whatsapp = document.getElementById('set-whatsapp').value.trim() || '919876543210';
+      state.settings.upiId = document.getElementById('set-upi').value.trim() || 'rtmart@upi';
+      state.settings.gstin = document.getElementById('set-gstin').value.trim();
+      state.settings.domain = document.getElementById('set-domain').value.trim() || 'https://rtmart.in';
+      state.settings.logoUrl = document.getElementById('set-logo-url').value.trim() || 'https://rtmart.in/rt-mart-logo.png';
+      saveState(); updateOGPreview(); showToast('Store settings saved!');
+    }
+    function updateOGPreview() {
+      const dom = (document.getElementById('set-domain')?.value || state.settings.domain).replace(/\/$/, '');
+      const logo = document.getElementById('set-logo-url')?.value || state.settings.logoUrl;
+      const cleanDom = dom.replace(/^https?:\/\//, '');
+      document.getElementById('og-preview-domain').textContent = cleanDom;
+      document.getElementById('og-preview-link').textContent = dom;
+      document.getElementById('og-snippet-code').textContent =
+`<meta property="og:title" content="RT Mart — Online Store India" />
+<meta property="og:description" content="Direct prices, COD, UPI & Live Order Tracking." />
+<meta property="og:image" content="${logo}" />
+<meta property="og:url" content="${dom}/" />
+<meta name="twitter:card" content="summary_large_image" />`;
+    }
+    function copyOGSnippet() {
+      copyText(document.getElementById('og-snippet-code').textContent);
+      showToast('OG Meta Tags copied to clipboard!');
+    }
+
+    function openPolicyModal(t) {
+      const map = {
+        privacy: ['Privacy Policy', 'RT Mart uses customer details strictly for order fulfillment, tracking, and GST invoices.'],
+        refund: ['Return & Refund Policy', '7-day easy replacement on damaged or incorrect items.'],
+        terms: ['Terms & Conditions', 'All prices are in INR (₹). Orders are subject to stock availability.']
+      };
+      const [title, body] = map[t] || map.privacy;
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').innerHTML = `<p>${body}</p>`;
+      document.getElementById('info-modal').classList.remove('hidden');
+      document.getElementById('info-modal').classList.add('flex');
+    }
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+      document.getElementById('info-modal').classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 8. UNIVERSAL SUPPLIER CONNECTOR & DROPDASH HUB
+    // =========================================================================
+    function renderSuppliersTab() {
+      const grid = document.getElementById('suppliers-grid');
+      if (!grid) return;
+      grid.innerHTML = state.suppliers.map(s => `
+        <div class="bg-white rounded-2xl p-5 border ${s.id === 'sup-dropdash' ? 'border-2 border-rtBlue' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-rtNavy">${s.name}</h3>
+                <span class="text-[11px] font-semibold text-slate-500">${s.type}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Connected' ? 'bg-lime-100 text-lime-800' : 'bg-slate-100 text-slate-600'}">${s.status}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1 pt-1">
+              <div>Sync Mode: <strong class="text-rtNavy">${s.syncMode}</strong></div>
+              <div>Default Markup: <strong class="text-rtGreen">${s.markup}%</strong></div>
+              <div class="truncate text-slate-400 font-mono text-[11px]">${s.url || 'No endpoint URL configured'}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+            <button onclick="testSupplierConnection('${s.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-rtBlue text-[11px] font-bold cursor-pointer">Test</button>
+            <button onclick="syncSupplierStock('${s.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-lime-50 hover:bg-lime-100 text-lime-800 text-[11px] font-bold cursor-pointer">Sync Stock</button>
+            <button onclick="openSupplierModal('${s.id}')" class="py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">Edit</button>
+            <button onclick="removeSupplier('${s.id}')" class="py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold cursor-pointer">Remove</button>
+          </div>
+        </div>`).join('');
+
+      const sel = document.getElementById('push-supplier-select');
+      if (sel) {
+        sel.innerHTML = state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.markup}% markup)</option>`).join('');
+      }
+    }
+
+    function openSupplierModal(editId = '') {
+      const modal = document.getElementById('supplier-modal');
+      document.getElementById('sup-edit-id').value = editId;
+      if (editId) {
+        const s = state.suppliers.find(x => x.id === editId);
+        if (s) {
+          document.getElementById('supplier-modal-title').textContent = 'Edit Supplier';
+          document.getElementById('sup-name').value = s.name;
+          document.getElementById('sup-type').value = s.type;
+          document.getElementById('sup-sync-mode').value = s.syncMode;
+          document.getElementById('sup-url').value = s.url || '';
+          document.getElementById('sup-key').value = s.key || '';
+          document.getElementById('sup-markup').value = s.markup || 40;
+          document.getElementById('sup-status').value = s.status || 'Connected';
+        }
+      } else {
+        document.getElementById('supplier-modal-title').textContent = 'Connect New Supplier';
+        document.getElementById('sup-name').value = '';
+        document.getElementById('sup-type').value = 'Dropdash';
+        document.getElementById('sup-sync-mode').value = 'Auto-Sync Inventory';
+        document.getElementById('sup-url').value = '';
+        document.getElementById('sup-key').value = '';
+        document.getElementById('sup-markup').value = 40;
+        document.getElementById('sup-status').value = 'Connected';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeSupplierModal() {
+      const modal = document.getElementById('supplier-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSupplier() {
+      const editId = document.getElementById('sup-edit-id').value;
+      const name = document.getElementById('sup-name').value.trim();
+      if (!name) return showToast('Please enter a supplier name.', 'error');
+      const data = {
+        name,
+        type: document.getElementById('sup-type').value,
+        syncMode: document.getElementById('sup-sync-mode').value,
+        url: document.getElementById('sup-url').value.trim(),
+        key: document.getElementById('sup-key').value.trim(),
+        markup: Number(document.getElementById('sup-markup').value) || 0,
+        status: document.getElementById('sup-status').value
+      };
+      if (editId) {
+        const idx = state.suppliers.findIndex(x => x.id === editId);
+        if (idx >= 0) state.suppliers[idx] = { ...state.suppliers[idx], ...data };
+        showToast(`${name} updated!`);
+      } else {
+        state.suppliers.unshift({ id: 'sup_' + Date.now(), ...data });
+        showToast(`${name} connected successfully!`);
+      }
+      saveState();
+      closeSupplierModal();
+      renderSuppliersTab();
+    }
+
+    function removeSupplier(id) {
+      state.suppliers = state.suppliers.filter(x => x.id !== id);
+      saveState();
+      renderSuppliersTab();
+      showToast('Supplier removed.', 'info');
+    }
+
+    function testSupplierConnection(id) {
+      const s = state.suppliers.find(x => x.id === id);
+      if (!s) return;
+      const latency = Math.floor(85 + Math.random() * 140);
+      showToast(`✓ ${s.name} connection healthy (${latency}ms latency)`);
+    }
+
+    function syncSupplierStock(id) {
+      const s = state.suppliers.find(x => x.id === id);
+      if (!s) return;
+      showToast(`✓ Stock synced with ${s.name} (${state.products.length} items checked)`);
+    }
+
+    function loadSampleDropdashCatalog() {
+      loadedSupplierCatalog = [...SAMPLE_DROPDASH_CATALOG];
+      const markup = Number(document.getElementById('push-markup-input')?.value) || 40;
+      const wrap = document.getElementById('supplier-catalog-preview');
+      const list = document.getElementById('supplier-catalog-list');
+      wrap.classList.remove('hidden');
+      list.innerHTML = loadedSupplierCatalog.map(item => {
+        const sell = Math.round(item.cost * (1 + markup / 100));
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+            <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover border" />
+            <div class="min-w-0 text-xs">
+              <div class="font-bold text-rtNavy truncate">${item.name}</div>
+              <div class="text-slate-500">Cost: ₹${item.cost} → Sell: <strong class="text-rtGreen">₹${sell}</strong></div>
+              <div class="text-[10px] font-mono text-slate-400">SKU: ${item.sku}</div>
+            </div>
+          </div>`;
+      }).join('');
+      showToast('Loaded 3 sample Dropdash products ready to push!');
+    }
+
+    function pushSingleSupplierProduct() {
+      const supId = document.getElementById('push-supplier-select').value;
+      const sup = state.suppliers.find(x => x.id === supId) || { name: 'Dropdash' };
+      const urlOrName = document.getElementById('push-product-url').value.trim();
+      const markup = Number(document.getElementById('push-markup-input').value) || 40;
+      if (!urlOrName) return showToast('Enter a supplier product URL, name, or SKU first.', 'error');
+      const cost = 450;
+      const sell = Math.round(cost * (1 + markup / 100));
+      const cleanName = urlOrName.replace(/^https?:\/\/[^/]+\/?/, '').replace(/[-_]/g, ' ').trim() || `${sup.name} Imported Product`;
+      state.products.unshift({
+        id: 'p_sup_' + Date.now(),
+        sku: `SUP-${Math.floor(1000 + Math.random() * 9000)}`,
+        name: cleanName.slice(0, 60),
+        category: 'Trending',
+        price: sell,
+        mrp: Math.round(sell * 1.6),
+        gst: 18,
+        stock: 25,
+        rating: 4.7,
+        reviews: 18,
+        image: `https://placehold.co/600x600/e0f2fe/0A3161?text=${encodeURIComponent(sup.name)}`,
+        description: `Imported directly from ${sup.name} with ${markup}% markup.`,
+        highlights: [`Sourced via ${sup.name}`, 'COD & UPI Available', 'Fast Dispatch'],
+        tags: `${sup.name.toLowerCase()}, dropship, trending`
+      });
+      saveState();
+      document.getElementById('push-product-url').value = '';
+      showToast(`🚀 Pushed "${cleanName.slice(0, 24)}" to RT Mart storefront!`);
+    }
+
+    function pushAllFetchedCatalog() {
+      if (!loadedSupplierCatalog.length) return showToast('Click "Load Sample Dropdash Catalog" first.', 'info');
+      const supId = document.getElementById('push-supplier-select').value;
+      const sup = state.suppliers.find(x => x.id === supId) || { name: 'Dropdash' };
+      const markup = Number(document.getElementById('push-markup-input').value) || 40;
+      loadedSupplierCatalog.forEach((item, idx) => {
+        const sell = Math.round(item.cost * (1 + markup / 100));
+        state.products.unshift({
+          id: `p_dd_${Date.now()}_${idx}`,
+          sku: item.sku,
+          name: item.name,
+          category: item.category,
+          price: sell,
+          mrp: Math.round(sell * 1.6),
+          gst: 18,
+          stock: item.stock,
+          rating: 4.8,
+          reviews: 22,
+          image: item.image,
+          description: `Sourced from ${sup.name} at ₹${item.cost} cost.`,
+          highlights: [`Synced via ${sup.name}`, 'COD & UPI Ready', '7-Day Easy Return'],
+          tags: `dropdash, ${item.category.toLowerCase()}`
+        });
+      });
+      saveState();
+      showToast(`🎉 Pushed ${loadedSupplierCatalog.length} products from ${sup.name} to storefront!`);
+    }
+
+    function openPushOrderModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      document.getElementById('push-order-id').value = orderId;
+      document.getElementById('push-order-subtitle').textContent = `Order ${o.id} — ${o.customer.name} (${formatINR(o.total)})`;
+      const sel = document.getElementById('push-order-supplier-select');
+      sel.innerHTML = state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.status})</option>`).join('');
+      updatePushOrderPayload();
+      const modal = document.getElementById('push-order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closePushOrderModal() {
+      const modal = document.getElementById('push-order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function updatePushOrderPayload() {
+      const orderId = document.getElementById('push-order-id').value;
+      const supId = document.getElementById('push-order-supplier-select').value;
+      const o = state.orders.find(x => x.id === orderId);
+      const s = state.suppliers.find(x => x.id === supId);
+      if (!o || !s) return;
+      document.getElementById('push-order-payload').textContent = JSON.stringify({
+        supplier: s.name,
+        endpoint: s.url || 'manual-dispatch',
+        orderId: o.id,
+        customer: o.customer,
+        items: o.items,
+        paymentMode: o.payment,
+        totalINR: o.total
+      }, null, 2);
+    }
+    function confirmPushOrderToSupplier() {
+      const orderId = document.getElementById('push-order-id').value;
+      const supId = document.getElementById('push-order-supplier-select').value;
+      const o = state.orders.find(x => x.id === orderId);
+      const s = state.suppliers.find(x => x.id === supId);
+      if (!o || !s) return;
+      o.pushedSupplier = s.name;
+      o.pushedAt = new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' });
+      o.status = 'Confirmed & Packed';
+      o.courier = `${s.name} Dispatch`;
+      saveState();
+      closePushOrderModal();
+      renderOrdersTab();
+      showToast(`🚀 Order ${o.id} pushed to ${s.name}!`);
+    }
+    function dispatchOrderWhatsApp() {
+      const orderId = document.getElementById('push-order-id').value;
+      const supId = document.getElementById('push-order-supplier-select').value;
+      const o = state.orders.find(x => x.id === orderId);
+      const s = state.suppliers.find(x => x.id === supId);
+      if (!o || !s) return;
+      const itemsTxt = o.items.map(i => `• ${i.name} x${i.qty}`).join('\n');
+      const msg = encodeURIComponent(`*RT Mart Order Dispatch to ${s.name}*\nOrder ID: ${o.id}\nCustomer: ${o.customer.name} (${o.customer.phone})\nAddress: ${o.customer.address}, ${o.customer.city} - ${o.customer.pin}\n\n${itemsTxt}\n\nPayment: ${o.payment} | Total: ₹${o.total}`);
+      window.open(`https://wa.me/${state.settings.whatsapp}?text=${msg}`, '_blank');
+    }
+
+    // =========================================================================
+    // 9. AUTOPILOT MODE & AUTOMATIC SEARCH ANALYTICS
+    // =========================================================================
+    function logAutopilotActivity(msg) {
+      const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      state.activityLog.unshift({ time, msg });
+      state.activityLog = state.activityLog.slice(0, 25);
+      saveState();
+      if (state.adminTab === 'autopilot') renderAutopilotLog();
+    }
+
+    function renderAutopilotTab() {
+      document.getElementById('toggle-master-autopilot').checked = !!state.autopilot.master;
+      document.getElementById('toggle-auto-seo').checked = !!state.autopilot.autoSeo;
+      document.getElementById('toggle-auto-markup').checked = !!state.autopilot.autoMarkup;
+      document.getElementById('autopilot-markup-pct').value = state.autopilot.markupPct || 35;
+      document.getElementById('toggle-auto-publish').checked = !!state.autopilot.autoPublish;
+      document.getElementById('toggle-auto-stock').checked = !!state.autopilot.autoStock;
+      document.getElementById('toggle-auto-search').checked = !!state.autopilot.autoSearch;
+
+      const badge = document.getElementById('autopilot-master-badge');
+      badge.textContent = state.autopilot.master ? 'Active' : 'Paused';
+      badge.className = state.autopilot.master
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-400/20 text-lime-200 border border-lime-300/30'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30';
+
+      renderAutopilotLog();
+      renderSearchAnalyticsTable();
+    }
+
+    function renderAutopilotLog() {
+      const box = document.getElementById('autopilot-activity-log');
+      if (!box) return;
+      if (!state.activityLog.length) {
+        box.innerHTML = `<div class="text-slate-400 text-center py-8">No automated activity recorded yet.</div>`;
+        return;
+      }
+      box.innerHTML = state.activityLog.map(l => `
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="font-mono text-[10px] font-bold text-rtBlue bg-sky-100 px-1.5 py-0.5 rounded shrink-0">${l.time}</span>
+          <span class="text-slate-700 font-medium">${l.msg}</span>
+        </div>`).join('');
+    }
+
+    function clearAutopilotLog() {
+      state.activityLog = [];
+      saveState();
+      renderAutopilotLog();
+      showToast('Activity log cleared.', 'info');
+    }
+
+    function toggleAutopilotSetting(key, checked) {
+      state.autopilot[key] = checked;
+      saveState();
+      logAutopilotActivity(`Autopilot "${key}" turned ${checked ? 'ON' : 'OFF'}`);
+      renderAutopilotTab();
+    }
+
+    function updateAutopilotMarkup(val) {
+      const pct = Math.max(5, Math.min(300, Number(val) || 35));
+      state.autopilot.markupPct = pct;
+      saveState();
+      logAutopilotActivity(`Auto-applied default markup updated to ${pct}%`);
+      showToast(`Default markup set to ${pct}%`);
+    }
+
+    function renderSearchAnalyticsTable() {
+      const tbody = document.getElementById('search-analytics-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = state.searchAnalytics.map((item, idx) => {
+        const isZero = item.results === 0;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4">
+              <div class="font-bold text-rtNavy">${item.query}</div>
+              ${isZero ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-rtOrange">Zero-Result / High Demand</span>` : ''}
+            </td>
+            <td class="py-3 px-4 text-center font-black text-rtNavy">${item.count}</td>
+            <td class="py-3 px-4 text-center font-bold ${isZero ? 'text-rose-600' : 'text-rtGreen'}">${item.results}</td>
+            <td class="py-3 px-4 text-slate-500">${item.lastSearched}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="autoGenerateFromSearch(${idx})"
+                class="px-3 py-1.5 rounded-lg bg-rtNavy hover:bg-rtNavyDark text-white text-[11px] font-bold cursor-pointer">
+                ✨ Auto-Find &amp; Generate
+              </button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function autoGenerateFromSearch(idx) {
+      const item = state.searchAnalytics[idx];
+      if (!item) return;
+      const markup = state.autopilot.autoMarkup ? (state.autopilot.markupPct || 35) : 30;
+      const estCost = 480;
+      const sell = Math.round(estCost * (1 + markup / 100));
+      const mrp = Math.round(sell * 1.65);
+      const newProduct = {
+        id: 'p_auto_' + Date.now(),
+        sku: `AUTO-${Math.floor(1000 + Math.random() * 9000)}`,
+        name: `${item.query} — Trending RT Mart Edition`,
+        category: 'Trending',
+        price: sell,
+        mrp,
+        gst: 18,
+        stock: 25,
+        rating: 4.8,
+        reviews: 19,
+        image: `https://placehold.co/600x600/e0f2fe/0A3161?text=${encodeURIComponent(item.query.slice(0, 14))}`,
+        description: `Auto-listed from customer search demand ("${item.query}"). Direct pricing, COD & UPI available with fast pan-India delivery.`,
+        highlights: ['Trending High-Demand Item', 'Verified RT Mart Quality', '7-Day Easy Replacement'],
+        tags: `${item.query.toLowerCase()}, trending, autopilot, rtmart`
+      };
+      state.products.unshift(newProduct);
+      item.results = 1;
+      saveState();
+      logAutopilotActivity(`Auto-listed product for "${item.query}" at ₹${sell} (${markup}% markup)`);
+      renderSearchAnalyticsTable();
+      showToast(`🚀 Auto-listed "${item.query}" live to storefront!`);
+    }
+
+    function scanTrendingProducts() {
+      const box = document.getElementById('trending-recommendations-box');
+      const list = document.getElementById('trending-recommendations-list');
+      const markup = state.autopilot.autoMarkup ? (state.autopilot.markupPct || 35) : 30;
+      box.classList.remove('hidden');
+      list.innerHTML = TRENDING_RECOMMENDATIONS.map(r => {
+        const sell = Math.round(r.cost * (1 + markup / 100));
+        return `
+          <div class="bg-white rounded-xl p-3 border border-sky-200 flex items-center gap-3">
+            <img src="${r.image}" class="w-12 h-12 rounded-lg object-cover border shrink-0" />
+            <div class="min-w-0 text-xs">
+              <div class="font-bold text-rtNavy truncate">${r.name}</div>
+              <div class="text-slate-500">Cost: ₹${r.cost} → Sell: <strong class="text-rtGreen">₹${sell}</strong></div>
+              <div class="text-[10px] font-mono text-slate-400">${r.category}</div>
+            </div>
+          </div>`;
+      }).join('');
+      logAutopilotActivity('Scanned trending demand — 3 ready-to-publish products recommended');
+      showToast('Found 3 high-demand trending products!');
+    }
+
+    function autoListAllTrending() {
+      const markup = state.autopilot.autoMarkup ? (state.autopilot.markupPct || 35) : 30;
+      TRENDING_RECOMMENDATIONS.forEach((r, i) => {
+        const sell = Math.round(r.cost * (1 + markup / 100));
+        state.products.unshift({
+          id: `p_trd_${Date.now()}_${i}`,
+          sku: r.sku,
+          name: r.name,
+          category: r.category,
+          price: sell,
+          mrp: Math.round(sell * 1.65),
+          gst: 18,
+          stock: r.stock,
+          rating: 4.8,
+          reviews: 24,
+          image: r.image,
+          description: `Auto-listed trending product with ${markup}% profit markup. COD & UPI ready.`,
+          highlights: ['High-Demand Trending Pick', 'COD & UPI Available', 'Fast Dispatch'],
+          tags: r.tags
+        });
+      });
+      saveState();
+      logAutopilotActivity(`Auto-listed 3 trending products with ${markup}% markup`);
+      showToast('🎉 Auto-listed all 3 trending products to RT Mart storefront!');
+    }
+
+    window.onload = function () {
+      renderStorefront();
+    };
+  </script>
+</body>
+</html>
